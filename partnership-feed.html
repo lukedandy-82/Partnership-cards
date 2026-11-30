@@ -44,6 +44,22 @@
   .rtab.r-me.active .rc { background: #a16207; }
   .rtab.r-global.active { border-bottom-color: #7c3aed; color: #7c3aed; }
   .rtab.r-global.active .rc { background: #7c3aed; }
+  /* Region tabs as badge pills, same colours as the region badge on each card */
+  .region-nav { align-items: center; gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+  .region-nav .rtab { border: 2px solid transparent; margin: 0; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+  .region-nav .lbl + .rtab { padding-left: 14px; }
+  .rtab.r-eu { background:#dbeafe; color:#1e40af; } .rtab.r-na { background:#dcfce7; color:#166534; }
+  .rtab.r-asia { background:#ffedd5; color:#c2410c; } .rtab.r-me { background:#fef3c7; color:#a16207; }
+  .rtab.r-global { background:#f3e8ff; color:#7c3aed; }
+  .region-nav .rtab[data-r="all"] { background:#f0f0ee; color:#1a1a1a; }
+  .region-nav .rtab[data-r="all"].active { background:#1a1a1a; color:#fff; }
+  .region-nav .rtab .rc { background: rgba(255,255,255,.7); color: inherit; }
+  .region-nav .rtab.active { color:#fff; background:#1a1a1a; border-color:#1a1a1a; }
+  .rtab.r-eu.active { background:#1e40af; border-color:#1e40af; } .rtab.r-na.active { background:#166534; border-color:#166534; }
+  .rtab.r-asia.active { background:#c2410c; border-color:#c2410c; } .rtab.r-me.active { background:#a16207; border-color:#a16207; }
+  .rtab.r-global.active { background:#7c3aed; border-color:#7c3aed; }
+  .region-nav .rtab.active .rc { background: rgba(255,255,255,.25); color:#fff; }
+  .region-nav .rtab:hover:not(.active) { border-color: currentColor; }
   .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 16px; background: #f9f9f7; border-bottom: 1px solid #e8e8e4; }
   .cbtn { padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 500; border: 1px solid #d4d4d0;
     background: #fff; color: #555; cursor: pointer; transition: all 0.1s;
@@ -246,6 +262,9 @@
     .rtab { flex: 1 1 0; min-width: 0; padding: 8px 2px; min-height: 52px; font-size: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.15; text-align: center; white-space: normal; }
     .rtab .rc { margin-left: 0; font-size: 11px; }
     .rtab .re { display: none; }
+    .region-nav { gap: 4px; padding: 6px 8px 6px 0; align-items: stretch; }
+    .region-nav .lbl { align-self: center; }
+    .region-nav .rtab, .region-nav .lbl + .rtab { padding: 6px 2px; min-height: 46px; border-radius: 12px; }
     .result-bar { padding: 8px 12px; gap: 8px; flex-wrap: wrap; font-size: 11px; }
     .result-bar .filters-btn { display: inline-flex !important; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #1a1a1a; background: #fff; color: #1a1a1a; font: 600 13px var(--sans); cursor: pointer; }
     .result-bar .filters-btn.has { background: #1a1a1a; color: #fff; }
@@ -304,11 +323,11 @@
 <div class="region-nav">
   <span class="lbl">Region</span>
   <button class="rtab active" data-r="all" onclick="filterRegion('all',this)">All <span class="rc" id="rc-all">-</span></button>
-  <button class="rtab r-eu" data-r="EU" onclick="filterRegion('EU',this)"><span class="re">&#127466;&#127482;</span> Europe <span class="rc" id="rc-eu">-</span></button>
-  <button class="rtab r-na" data-r="North America" onclick="filterRegion('North America',this)"><span class="re">&#127758;</span> N. America <span class="rc" id="rc-na">-</span></button>
-  <button class="rtab r-asia" data-r="Asia" onclick="filterRegion('Asia',this)"><span class="re">&#127759;</span> Asia <span class="rc" id="rc-asia">-</span></button>
-  <button class="rtab r-me" data-r="Middle East" onclick="filterRegion('Middle East',this)"><span class="re">&#127964;</span> Middle East <span class="rc" id="rc-me">-</span></button>
-  <button class="rtab r-global" data-r="Global" onclick="filterRegion('Global',this)"><span class="re">&#127760;</span> Global <span class="rc" id="rc-global">-</span></button>
+  <button class="rtab r-eu" data-r="EU" onclick="filterRegion('EU',this)">Europe <span class="rc" id="rc-eu">-</span></button>
+  <button class="rtab r-na" data-r="North America" onclick="filterRegion('North America',this)">N. America <span class="rc" id="rc-na">-</span></button>
+  <button class="rtab r-asia" data-r="Asia" onclick="filterRegion('Asia',this)">Asia <span class="rc" id="rc-asia">-</span></button>
+  <button class="rtab r-me" data-r="Middle East" onclick="filterRegion('Middle East',this)">Middle East <span class="rc" id="rc-me">-</span></button>
+  <button class="rtab r-global" data-r="Global" onclick="filterRegion('Global',this)">Global <span class="rc" id="rc-global">-</span></button>
 </div>
 <div class="cat-bar" id="cat-bar"></div>
 <div class="stage-bar" id="stage-bar"></div>
