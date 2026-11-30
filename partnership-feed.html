@@ -327,7 +327,7 @@
 <script>
   // ---------- configuration ----------
   var SHARE_BASE = 'https://www.gctechallies.com/deal/';
-  var CAT_ORDER = ['AI','Payments','Fintech','Ecommerce','Retail','SaaS','Cloud','Logistics','Energy','Defence','Space','Automotive','Sport','Healthcare'];
+  var CAT_ORDER = ['AI','Payments','Fintech','Ecommerce','Retail','SaaS','Cloud','Logistics','Energy','Defence','Space','Automotive','Sport','Healthcare','Media'];
 
   // EU tech deals — both companies must be European-headquartered AND a tech deal.
   // Used only when the CMS euTech field is missing (older items). euTech true/false in the CMS always wins.
@@ -373,7 +373,7 @@
       return '<span class="fl"><img src="https://flagcdn.com/w40/' + f.iso + '.png" srcset="https://flagcdn.com/w80/' + f.iso + '.png 2x" width="20" height="14" alt="' + esc(f.name) + '" title="' + esc(f.name) + '" loading="lazy"></span>';
     }).join('');
   }
-  var CAT_COLORS = {AI:'#6d28d9',Cloud:'#0369a1',Payments:'#0f766e',Fintech:'#0e7490',Energy:'#b45309',Automotive:'#be123c',Defence:'#475569',Retail:'#be185d',Space:'#4338ca',SaaS:'#1d4ed8',Ecommerce:'#a21caf',Logistics:'#4d7c0f',Healthcare:'#047857','Healthcare & Real Estate':'#047857',Sport:'#c2410c'};
+  var CAT_COLORS = {AI:'#6d28d9',Cloud:'#0369a1',Payments:'#0f766e',Fintech:'#0e7490',Energy:'#b45309',Automotive:'#be123c',Defence:'#475569',Retail:'#be185d',Space:'#4338ca',SaaS:'#1d4ed8',Ecommerce:'#a21caf',Logistics:'#4d7c0f',Healthcare:'#047857','Healthcare & Real Estate':'#047857',Sport:'#c2410c',Media:'#9333ea'};
   var STAGE_COLORS = {'Letter of Intent':'#6b7280','MoU':'#a16207','Signed':'#0f5f6b','Launched':'#15803d','Expanded':'#166534','Acquisition':'#7c2d12','Regulatory approval':'#1e3a8a'};
   function stageVars(g) { var c = STAGE_COLORS[g] || '#0f5f6b'; return '--st:' + c + ';--st-ink:' + mixHex(c, '#101010', 0.3) + ';--st-bg:' + mixHex(c, '#ffffff', 0.88) + ';--st-line:' + mixHex(c, '#ffffff', 0.55) + ';'; }
   function lines(v) { return Array.isArray(v) ? v : String(v || '').split('\n').map(function(x){ return x.trim(); }).filter(Boolean); }
