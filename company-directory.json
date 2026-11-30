@@ -746,7 +746,7 @@
  },
  "Microsoft India": {
   "site": "www.microsoft.com/en-in",
-  "iso": "in",
+  "iso": "in", "hq": "us",
   "country": "India"
  },
  "Mistral AI": {

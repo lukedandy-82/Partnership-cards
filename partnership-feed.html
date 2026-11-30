@@ -420,7 +420,8 @@
     var seen = {}, n = 0, only = null, missing = false;
     (item.companies || '').split(',').forEach(function(c){
       var i = DIR[c.trim()];
-      if (i && i.iso) { var r = regionOfIso(i.iso); if (!seen[r]) { seen[r] = 1; n++; only = r; } } else if (c.trim()) missing = true;
+      if (i && i.iso) { var r = regionOfIso(i.hq || i.iso);   // hq = parent's home country for local subsidiaries
+      if (!seen[r]) { seen[r] = 1; n++; only = r; } } else if (c.trim()) missing = true;
     });
     if (!n) return null;
     if (n > 1) return 'Global';
