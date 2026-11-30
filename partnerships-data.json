@@ -139,16 +139,16 @@
   },
   {
     "title": "Atal Innovation Mission × Microsoft India × Samhita-CGF — AI Adoption Pilot for 3,000 Indian MSMEs",
-    "companies": "Atal Innovation Mission, Microsoft India, Samhita-CGF",
+    "companies": "Atal Innovation Mission, Microsoft, Samhita-CGF",
     "summary": "Microsoft India and Samhita-Collective Good Foundation, supported by NITI Aayog's Atal Innovation Mission, launched a 60-day programme on 20 November 2026 to bring practical AI into 3,000 MSMEs across Andhra Pradesh, Delhi-NCR, Karnataka and Maharashtra, with a multilingual chatbot and a National MSME AI Adoption Playbook.",
     "category": "AI",
     "region": "India",
-    "macroRegion": "Asia",
+    "macroRegion": "Global",
     "announcedDate": "2026-11-20",
     "sourceUrl": "https://www.businesstoday.in/latest/corporate/story/microsoft-to-help-3000-indian-msmes-adopt-ai-in-60-days-can-technology-transform-small-businesses-568854-2026-11-20",
     "sourceName": "Business Today",
     "euTech": false,
-    "cardImageUrl": "https://static.wixstatic.com/media/5f6b28_7e69eb8c5e3a49caae35c2c71f1a4db5~mv2.png",
+    "cardImageUrl": "https://static.wixstatic.com/media/5f6b28_043f05ba9875409db8bdd622c486310f~mv2.png",
     "revenueImplications": "Microsoft is buying future cloud demand: firms that learn AI on its tools in a funded pilot tend to keep paying for the same stack.\nThe playbook turns 6,000 participants' experience into a template government bodies can reuse, cutting Microsoft's cost of reaching the next wave of MSMEs.\nLocal IT resellers and system integrators gain a pipeline of small firms ready to buy implementation help.",
     "whoIsImpacted": "Google, which competes for the same Indian SMB cloud and productivity accounts.\nZoho, whose Indian SMB software base now faces Microsoft AI tools introduced with government backing.\nIndian AI start-ups selling directly to MSMEs, which lose first contact to a free, state-supported programme.",
     "whoCanReplicate": "Google could run a similar state-backed AI pilot for MSMEs in Southeast Asia with a local foundation.\nSAP could pair with an EU national innovation agency to bring AI into small manufacturers.\nZoho could partner with Indian state governments on AI adoption in its home market.",
@@ -157,8 +157,8 @@
     "industry": "Enterprise AI",
     "segment": "SME AI adoption",
     "dealModel": "Consortium / multi-party programme",
-    "slug": "atal-innovation-mission-microsoft-india-samhita-cgf-2026-11-20",
-    "shareUrl": "https://www.gctechallies.com/deal/atal-innovation-mission-microsoft-india-samhita-cgf-2026-11-20"
+    "slug": "atal-innovation-mission-microsoft-samhita-cgf-2026-11-20",
+    "shareUrl": "https://www.gctechallies.com/deal/atal-innovation-mission-microsoft-samhita-cgf-2026-11-20"
   },
   {
     "title": "Wilco × Samaipata — €2.5M for AI Patient Agents Used by Vitaldent, Baviera and WM Clinics",
