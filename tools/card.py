@@ -14,9 +14,15 @@ def build(c):
     chips=''.join(f'<div class="chip" style="background:{x["color"]}"><img class="fl" src="{flag(x["iso"])}">{E(x["badge"])}</div>' + ('<div class="x">×</div>' if i<len(cs)-1 else '') for i,x in enumerate(cs))
     metrics=''.join(f'<div class="m"><div class="mv">{E(a)}</div><div class="ml">{E(b)}</div></div>' for a,b in c['metrics'])
     def col(x,items): return f'<div class="col"><div class="ch" style="background:{x["color"]}">{E(x["name"])}</div>'+''.join(f'<div class="b"><span class="n">{i+1}</span><span>{E(t)}</span></div>' for i,t in enumerate(items))+'</div>'
-    gets=col(cs[0],c['gets'][0])+'<div class="dv"></div>'+col(cs[1],c['gets'][1])
+    assert len(c['gets'])==len(cs), 'What Each Gets needs one column per company chip'
+    gets='<div class="dv"></div>'.join(col(x,g) for x,g in zip(cs,c['gets']))
     impl=''.join(f'<div class="b2"><span class="n">{i+1}</span><span>{E(t)}</span></div>' for i,t in enumerate(c['implications']))
-    ppl=''.join(f'<div class="p"><div class="av" style="background:{x["color"]}">{E("?" if p[0].startswith("Not ") else "".join(w[0] for w in p[0].replace("Dr. ","").split()[:2]))}</div><div><div class="pn" style="background:{x["color"]}">{E(p[0])}</div><div class="pr">{E(p[1])}</div></div></div>' for x,p in zip(cs,c['people']))
+    ppl=''.join(f'<div class="p"><div class="av" style="background:{x["color"]}">{E("?" if p[0].startswith("Not ") else "".join(w[0] for w in p[0].replace("Dr. ","").replace("Dr ","").split()[:2]))}</div><div><div class="pn" style="background:{x["color"]}">{E(p[0])}</div><div class="pr">{E(p[1])}</div></div></div>' for x,p in zip(cs,c['people']))
+    pa=c.get('partners')
+    par=''
+    if pa:
+        pits=''.join((f'<span class="mk">'+(f'<img class="fl" src="{flag(x["iso"])}">' if x.get('iso') else '')+f'{E(x["name"])}</span>') for x in pa)
+        par=f'<div class="band"><span class="ico">+</span>{E(c.get("partnersLabel","ALSO IN THE DEAL"))}</div><div class="mkrow">{pits}</div>'
     mk=c.get('markets')
     mkt=''
     if mk:
@@ -45,7 +51,7 @@ h1{{font-size:38px;font-weight:700;margin-bottom:10px}}.sub{{font-size:26px;font
 .ms{{display:flex;gap:12px;padding:18px 28px 22px}}
 .m{{flex:1;background:#060f33;border-radius:14px;border-top:5px solid #27a9bb;text-align:center;padding:12px 10px 12px;min-height:92px}}
 .mv{{font-size:42px;font-weight:700;line-height:1.1}}.ml{{font-size:16px;color:#c1d6ee;margin-top:3px;line-height:1.2}}
-.gets{{display:flex;padding:20px 28px 22px;gap:0}}.col{{flex:1}}.dv{{width:1px;background:#1f3a7a;margin:4px 20px}}
+.gets{{display:flex;padding:20px 28px 22px;gap:0}}.col{{flex:1;min-width:0}}.dv{{width:1px;background:#1f3a7a;margin:4px 20px}}
 .ch{{border-radius:8px;text-align:center;font-weight:700;font-size:20px;padding:8px 0;margin-bottom:16px;color:#fff}}
 .b,.b2{{display:flex;gap:12px;margin-bottom:14px;font-size:20px;line-height:1.3;color:#cfe0f3}}
 .b2{{font-size:23px;line-height:1.4;gap:14px}}
@@ -62,7 +68,7 @@ h1{{font-size:38px;font-weight:700;margin-bottom:10px}}.sub{{font-size:26px;font
 <div class="top"><div class="pills"><div class="pill cat">{E(c['category'])}</div><div class="pill">{E(c['region'])}</div></div><div class="dt">Announced<b>{E(c['date'])}</b></div></div>
 <div class="hero"><div class="stage">{E(c['stage'].upper())}</div><div class="chips">{chips}</div><div class="sub">{E(c['sub'])}</div></div>
 <div class="sec"><div class="band"><span class="ico">#</span>KEY METRICS</div><div class="ms">{metrics}</div>
-{mkt}<div class="band"><span class="ico">⇄</span>WHAT EACH GETS</div><div class="gets">{gets}</div>
+{par}{mkt}<div class="band"><span class="ico">⇄</span>WHAT EACH GETS</div><div class="gets">{gets}</div>
 <div class="band"><span class="ico">→</span>STRATEGIC IMPLICATIONS</div><div class="impl">{impl}</div></div>
 <div class="ppl"><div class="pl">KEY PEOPLE</div><div class="pr2">{ppl}</div></div>
 <div class="ft"><img src="{logo()}"><div class="t"><b>GcTechAllies</b><span>Weekly Partnership Digest</span></div><i>gctechallies.com/partnerships</i></div>
