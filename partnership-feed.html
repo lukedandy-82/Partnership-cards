@@ -60,6 +60,17 @@
   .rtab.r-global.active { background:#7c3aed; border-color:#7c3aed; }
   .region-nav .rtab.active .rc { background: rgba(255,255,255,.25); color:#fff; }
   .region-nav .rtab:hover:not(.active) { border-color: currentColor; }
+  /* Corridor row: shown under the Global tab, one pill per region pair */
+  .corr-nav { display: none; background: #faf7ff; border-bottom: 1px solid #e8e0f5; padding: 8px 16px; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .corr-nav.show { display: flex; }
+  .corr-nav .lbl { flex: none; width: 64px; font: 700 10px var(--mono, monospace); text-transform: uppercase; letter-spacing: .06em; color: #7c3aed; }
+  .xbtn { border: 1.5px solid #d9c9f5; background: #fff; color: #6d28d9; font: 600 12px 'IBM Plex Sans', sans-serif; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .xbtn .cc { font: 500 10px var(--mono, monospace); background: #f3e8ff; padding: 1px 5px; border-radius: 8px; margin-left: 4px; }
+  .xbtn.active { background: #7c3aed; border-color: #7c3aed; color: #fff; } .xbtn.active .cc { background: rgba(255,255,255,.25); color: #fff; }
+  .xbtn.dim { opacity: .45; }
+  .xbtn { text-transform: none; letter-spacing: 0; line-height: 1.2; }
+  .corr-tag { font: 600 9px var(--mono); padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: .06em; background: #fff; color: #7c3aed; border: 1px solid #d9c9f5; flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 600px) { .corr-nav { padding: 6px 8px; } .corr-nav .lbl { width: 56px; } .xbtn { padding: 4px 8px; font-size: 11px; } }
   .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 16px; background: #f9f9f7; border-bottom: 1px solid #e8e8e4; }
   .cbtn { padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 500; border: 1px solid #d4d4d0;
     background: #fff; color: #555; cursor: pointer; transition: all 0.1s;
@@ -329,6 +340,7 @@
   <button class="rtab r-me" data-r="Middle East" onclick="filterRegion('Middle East',this)">Middle East <span class="rc" id="rc-me">-</span></button>
   <button class="rtab r-global" data-r="Global" onclick="filterRegion('Global',this)">Global <span class="rc" id="rc-global">-</span></button>
 </div>
+<div class="corr-nav" id="corr-nav"><span class="lbl">Corridor</span></div>
 <div class="cat-bar" id="cat-bar"></div>
 <div class="stage-bar" id="stage-bar"></div>
 <div class="date-bar" id="date-bar"><span class="lbl">Date</span>
@@ -362,7 +374,7 @@
   ];
 
   var allItems = [];
-  var activeRegion = 'all', activeCat = 'all', activeDateRange = 'all', activeSearch = '', activeEu = false, activeStage = 'all';
+  var activeRegion = 'all', activeCat = 'all', activeDateRange = 'all', activeSearch = '', activeEu = false, activeStage = 'all', activeCorr = 'all';
   var STAGES = { stages: [], map: {}, order: [] };   // loaded from stage-convention.json
 
   // ---------- helpers ----------
@@ -443,6 +455,18 @@
     if (/^middle east\b/.test(r)) return 'Middle East';
     return 'Global';
   }
+  // Corridor = which regions a cross-border deal connects, from the company flags (parent HQ for local subsidiaries).
+  var RNAME = { 'EU': 'Europe', 'North America': 'N. America', 'Asia': 'Asia', 'Middle East': 'Middle East' }, RORDER = ['EU', 'North America', 'Asia', 'Middle East'];
+  var CORRS = [['EU', 'North America'], ['North America', 'Asia'], ['EU', 'Asia'], ['EU', 'Middle East'], ['North America', 'Middle East'], ['Asia', 'Middle East']].map(function(p){ return { key: p.join('|'), label: RNAME[p[0]] + '\u2013' + RNAME[p[1]] }; });
+  CORRS.push({ key: 'multi', label: '3+ regions' });
+  function corridorOf(item) {
+    var seen = {};
+    (item.companies || '').split(',').forEach(function(c){ var i = DIR[c.trim()]; if (i && i.iso) { var r = regionOfIso(i.hq || i.iso); if (r !== 'Other') seen[r] = 1; } });
+    var rs = RORDER.filter(function(r){ return seen[r]; });
+    if (rs.length < 2) return null;
+    return rs.length > 2 ? 'multi' : rs.join('|');
+  }
+  function corrLabel(k) { var c = CORRS.filter(function(x){ return x.key === k; })[0]; return c ? c.label : ''; }
   function mixHex(hex, other, pct) {
     var a = parseInt(hex.slice(1), 16), b = parseInt(other.slice(1), 16), out = '#';
     [16, 8, 0].forEach(function(sh){ var x = (a >> sh) & 255, y = (b >> sh) & 255; out += ('0' + Math.round(x * (1 - pct) + y * pct).toString(16)).slice(-2); });
@@ -490,13 +514,15 @@
   function passes(item, skip) {
     if (skip !== 'stage' && activeStage !== 'all' && stageOf(item) !== activeStage) return false;
     if (skip !== 'region' && activeRegion !== 'all' && macroOf(item) !== activeRegion) return false;
+    if (skip !== 'corr' && skip !== 'region' && activeRegion === 'Global' && activeCorr !== 'all' && corridorOf(item) !== activeCorr) return false;
     if (skip !== 'cat' && activeCat !== 'all' && item.category !== activeCat) return false;
     if (skip !== 'eu' && activeEu && !isEuTech(item)) return false;
     return (skip === 'date' || matchesDateRange(item)) && matchesSearch(item);
   }
 
   // ---------- filter controls ----------
-  function filterRegion(r, btn) { activeRegion = r; render(); }
+  function filterRegion(r, btn) { activeRegion = r; activeCorr = 'all'; render(); }
+  function filterCorr(k) { activeCorr = k; render(); }
   function filterCat(c) { activeCat = c; render(); }
   function filterEu() { activeEu = !activeEu; render(); }
   function filterStage(g) { activeStage = (activeStage === g ? 'all' : g); render(); }
@@ -518,7 +544,7 @@
     render(); input.focus();
   }
   function resetFilters() {
-    activeRegion = 'all'; activeCat = 'all'; activeDateRange = 'all'; activeSearch = ''; activeEu = false; activeStage = 'all';
+    activeRegion = 'all'; activeCat = 'all'; activeDateRange = 'all'; activeSearch = ''; activeEu = false; activeStage = 'all'; activeCorr = 'all';
     document.getElementById('search-input').value = '';
     document.getElementById('search-clear').style.display = 'none';
     document.querySelectorAll('.dbtn').forEach(function(b, i){ b.classList.toggle('active', i === 0); });
@@ -538,6 +564,14 @@
     document.querySelector('.rtab.r-me').style.display = (meAll || activeRegion === 'Middle East') ? '' : 'none';   // hidden until a pure Middle East deal exists
     document.querySelectorAll('.dbtn').forEach(function(b){ var r = b.getAttribute('data-d'), n = 0; allItems.forEach(function(i){ if (passes(i, 'date') && matchesDateRange(i, r)) n++; }); b.querySelector('.cc').textContent = n; });
     document.getElementById('rc-global').textContent = rc['Global'];
+    var cn = document.getElementById('corr-nav'); cn.classList.toggle('show', activeRegion === 'Global');
+    if (activeRegion === 'Global') {
+      var cc = { all: 0 }; CORRS.forEach(function(c){ cc[c.key] = 0; });
+      allItems.forEach(function(i){ if (passes(i, 'corr') && macroOf(i) === 'Global') { cc.all++; var k = corridorOf(i); if (k) cc[k]++; } });
+      var html = '<span class="lbl">Corridor</span><button class="xbtn' + (activeCorr === 'all' ? ' active' : '') + '" onclick="filterCorr(\'all\')">All global<span class="cc">' + cc.all + '</span></button>';
+      CORRS.forEach(function(c){ html += '<button class="xbtn' + (activeCorr === c.key ? ' active' : '') + (cc[c.key] ? '' : ' dim') + '" onclick="filterCorr(\'' + c.key + '\')">' + c.label + '<span class="cc">' + cc[c.key] + '</span></button>'; });
+      cn.innerHTML = html;
+    }
     document.querySelectorAll('.rtab').forEach(function(b){
       var r = b.getAttribute('data-r');
       b.classList.toggle('active', r === activeRegion);
@@ -631,7 +665,7 @@
     var filtered = allItems.filter(function(i){ return passes(i); });
     filtered.sort(function(a, b){ return (b.announcedDate || '').localeCompare(a.announcedDate || '') || (a.title || '').localeCompare(b.title || ''); });
     lastFiltered = filtered;
-    var fkey = [activeRegion, activeCat, activeStage, activeDateRange, activeSearch, activeEu].join('|');
+    var fkey = [activeRegion, activeCorr, activeCat, activeStage, activeDateRange, activeSearch, activeEu].join('|');
     if (fkey !== lastKey) { shown = PAGE(); lastKey = fkey; }
     var visible = filtered.slice(0, shown);
     var nf = (activeRegion !== 'all') + (activeCat !== 'all') + (activeStage !== 'all') + (activeDateRange !== 'all') + (activeEu ? 1 : 0);
@@ -671,7 +705,7 @@
       var ins = insight('Revenue Implications', lines(item.revenueImplications)) + insight('Who Is Impacted', lines(item.whoIsImpacted)) + insight('Who Can Replicate This Model', lines(item.whoCanReplicate)) + similar(item.similarDeals);
       var sl = esc(slug);
       return '<article class="card" style="--cat:' + color + ';--cat-ink:' + mixHex(color, '#101010', 0.38) + ';--cat-bg:' + mixHex(color, '#ffffff', 0.88) + '" id="deal-' + sl + '">'
-        + '<div class="r-head"><h3>' + esc(item.title) + '</h3><span class="macro ' + getMacroClass(macro) + '">' + esc(macro) + '</span></div>'
+        + '<div class="r-head"><h3>' + esc(item.title) + '</h3><span class="macro ' + getMacroClass(macro) + '">' + esc(macro) + '</span>' + (macro === 'Global' && corridorOf(item) ? '<span class="corr-tag">' + esc(corrLabel(corridorOf(item))) + '</span>' : '') + '</div>'
         + '<div class="r-chips">' + chips + '</div>'
         + '<p class="r-sum" onclick="this.classList.toggle(\'open\');postH()">' + esc(item.summary) + '</p>'
         + '<div class="r-meta">' + (item.category ? '<span class="cat">' + esc(item.category) + '</span>' : '') + euSlot + '<span>' + esc(item.announcedDate || '') + '</span></div>'
