@@ -122,6 +122,7 @@ def main():
     for item in raw_items:
         d = item.get("data", {})
         deal = {field: d.get(field, "" if field != "euTech" else False) for field in FIELDS}
+        deal["_link"] = d.get("link-partnerships-feed-title") or ""   # Wix dynamic page path; keeps share URLs stable when companies are edited
         deals.append(deal)
 
     # Stage: cluster the CMS word into the five names in stage-convention.json so the card label equals the filter button.
@@ -145,6 +146,9 @@ def main():
     used = set()
     for d in deals:
         slug = slugify(f'{d.get("companies") or d["title"]} {d.get("announcedDate", "")}')
+        _lk = d.pop("_link", "")
+        if _lk.startswith("/deal/") and len(_lk) > 6:
+            slug = _lk[len("/deal/"):].strip("/")
         base, n = slug, 2
         while slug in used:
             slug = f"{base}-{n}"
