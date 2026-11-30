@@ -8,44 +8,25 @@
   "iso": "eu",
   "country": "European Union"
  },
+ "A123 Systems": {
+  "site": "www.a123systems.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "ABN AMRO": {
   "site": "abnamro.com",
   "iso": "nl",
   "country": "Netherlands"
  },
- "ADNOC": {
-  "site": "adnoc.ae",
-  "iso": "ae",
-  "country": "United Arab Emirates"
- },
- "AETHER Infrastructures": {
-  "iso": "fr",
-  "country": "France"
- },
- "AMD": {
-  "site": "amd.com",
-  "iso": "us",
-  "country": "United States"
- },
- "AQ Compute": {
-  "site": "www.aqcompute.com",
-  "iso": "no",
-  "country": "Norway"
- },
- "ARX Robotics": {
-  "site": "arx-robotics.com",
-  "iso": "de",
-  "country": "Germany"
- },
- "AWS": {
-  "site": "aws.amazon.com",
-  "iso": "us",
-  "country": "United States"
- },
  "Accenture": {
   "site": "accenture.com",
   "iso": "ie",
   "country": "Ireland"
+ },
+ "ADNOC": {
+  "site": "adnoc.ae",
+  "iso": "ae",
+  "country": "United Arab Emirates"
  },
  "Adobe": {
   "site": "adobe.com",
@@ -57,10 +38,14 @@
   "iso": "nl",
   "country": "Netherlands"
  },
- "AirPlus International": {
-  "site": "airplus.com",
-  "iso": "de",
-  "country": "Germany"
+ "AETHER Infrastructures": {
+  "iso": "fr",
+  "country": "France"
+ },
+ "Affirm": {
+  "site": "affirm.com",
+  "iso": "us",
+  "country": "United States"
  },
  "Airbus": {
   "site": "airbus.com",
@@ -69,6 +54,11 @@
  },
  "Airbus Defence and Space": {
   "site": "airbus.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "AirPlus International": {
+  "site": "airplus.com",
   "iso": "de",
   "country": "Germany"
  },
@@ -87,6 +77,26 @@
   "iso": "us",
   "country": "United States"
  },
+ "AMD": {
+  "site": "amd.com",
+  "iso": "us",
+  "country": "United States"
+ },
+ "American Express": {
+  "site": "americanexpress.com",
+  "iso": "us",
+  "country": "United States"
+ },
+ "Amorepacific": {
+  "ties": [
+   {
+    "with": "AWS",
+    "what": "Expanded AI partnership; also a KT-built R&D AI platform (July 2026)",
+    "verdict": "disqualifies",
+    "source": "https://www.apgroup.com/int/en/news/2026-05-22-1.html"
+   }
+  ]
+ },
  "Ant International": {
   "site": "ant-intl.com",
   "iso": "sg",
@@ -102,23 +112,58 @@
   "iso": "us",
   "country": "United States"
  },
+ "AQ Compute": {
+  "site": "www.aqcompute.com",
+  "iso": "no",
+  "country": "Norway"
+ },
  "Aramco": {
   "site": "aramco.com",
   "iso": "sa",
   "country": "Saudi Arabia"
+ },
+ "Argos": {
+  "site": "argos.co.uk",
+  "iso": "gb",
+  "country": "United Kingdom"
  },
  "Arm": {
   "site": "arm.com",
   "iso": "gb",
   "country": "United Kingdom"
  },
+ "ARX Robotics": {
+  "site": "arx-robotics.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "Atal Innovation Mission": {
+  "site": "aim.gov.in",
+  "iso": "in",
+  "country": "India"
+ },
  "Atlassian": {
   "site": "atlassian.com",
   "iso": "au",
   "country": "Australia"
  },
+ "AWS": {
+  "site": "aws.amazon.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "Azure": {
   "site": "azure.microsoft.com",
+  "iso": "us",
+  "country": "United States"
+ },
+ "Bahrain Bourse": {
+  "site": "bahrainbourse.com",
+  "iso": "bh",
+  "country": "Bahrain"
+ },
+ "Bain Capital": {
+  "site": "baincapital.com",
   "iso": "us",
   "country": "United States"
  },
@@ -131,30 +176,6 @@
   "site": "bancomat.it",
   "iso": "it",
   "country": "Italy"
- },
- "BCG": {
-  "site": "bcg.com",
-  "iso": "us",
-  "country": "United States"
- },
- "BLIK": {
-  "site": "blik.com",
-  "iso": "pl",
-  "country": "Poland"
- },
- "BPCE Solutions immobilières": {
-  "iso": "fr",
-  "country": "France"
- },
- "BVNK": {
-  "site": "bvnk.com",
-  "iso": "gb",
-  "country": "United Kingdom"
- },
- "Bain Capital": {
-  "site": "baincapital.com",
-  "iso": "us",
-  "country": "United States"
  },
  "Bank Norwegian": {
   "site": "banknorwegian.no",
@@ -176,6 +197,11 @@
   "iso": "tr",
   "country": "Turkey"
  },
+ "BCG": {
+  "site": "bcg.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "Berlin Group": {
   "site": "berlin-group.org",
   "iso": "eu",
@@ -185,6 +211,11 @@
   "site": "blackstone.com",
   "iso": "us",
   "country": "United States"
+ },
+ "BLIK": {
+  "site": "blik.com",
+  "iso": "pl",
+  "country": "Poland"
  },
  "Bolt": {
   "site": "bolt.eu",
@@ -206,6 +237,10 @@
   "iso": "us",
   "country": "United States"
  },
+ "BPCE Solutions immobilières": {
+  "iso": "fr",
+  "country": "France"
+ },
  "BrandOn Group": {
   "iso": "it",
   "country": "Italy"
@@ -225,10 +260,10 @@
   "iso": "de",
   "country": "Germany"
  },
- "CVC Capital Partners": {
-  "site": "cvc.com",
-  "iso": "lu",
-  "country": "Luxembourg"
+ "BVNK": {
+  "site": "bvnk.com",
+  "iso": "gb",
+  "country": "United Kingdom"
  },
  "Caliber Resource Partners": {
   "iso": "us",
@@ -292,20 +327,25 @@
   "iso": "pt",
   "country": "Portugal"
  },
+ "Counsel Health": {
+  "site": "counselhealth.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "CrowdStrike": {
   "site": "crowdstrike.com",
   "iso": "us",
   "country": "United States"
  },
- "DHL eCommerce": {
-  "site": "dhl.com",
-  "iso": "de",
-  "country": "Germany"
+ "CVC Capital Partners": {
+  "site": "cvc.com",
+  "iso": "lu",
+  "country": "Luxembourg"
  },
- "DZ Bank": {
-  "site": "dzbank.com",
-  "iso": "de",
-  "country": "Germany"
+ "DarioHealth": {
+  "site": "dariohealth.com",
+  "iso": "us",
+  "country": "United States"
  },
  "Dassault Systèmes": {
   "site": "3ds.com",
@@ -337,10 +377,30 @@
   "iso": "de",
   "country": "Germany"
  },
+ "DHL eCommerce": {
+  "site": "dhl.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "Diageo": {
+  "ties": [
+   {
+    "with": "SAP / IBM",
+    "what": "Five-year programme across 180 countries; no hyperscaler named; AWS podcast appearance without detail",
+    "verdict": "caveat",
+    "source": ""
+   }
+  ]
+ },
  "Draslovka a.s.": {
   "site": "draslovka.com",
   "iso": "cz",
   "country": "Czech Republic"
+ },
+ "DZ Bank": {
+  "site": "dzbank.com",
+  "iso": "de",
+  "country": "Germany"
  },
  "ECB": {
   "site": "ecb.europa.eu",
@@ -356,6 +416,10 @@
   "iso": "lu",
   "country": "Luxembourg"
  },
+ "Ensto Maviko": {
+  "iso": "fi",
+  "country": "Finland"
+ },
  "EPH": {
   "site": "epholding.cz",
   "iso": "cz",
@@ -366,29 +430,14 @@
   "iso": "be",
   "country": "Belgium"
  },
- "EURO-3C Consortium": {
-  "iso": "eu",
-  "country": "European Union"
- },
- "EWE AG": {
-  "site": "www.ewe.com",
-  "iso": "de",
-  "country": "Germany"
- },
- "EWE Hydrogen GmbH": {
-  "site": "www.ewe.com",
-  "iso": "de",
-  "country": "Germany"
- },
- "EY": {
-  "site": "ey.com",
-  "iso": "gb",
-  "country": "United Kingdom"
- },
  "Estée Lauder Companies": {
   "site": "elcompanies.com",
   "iso": "us",
   "country": "United States"
+ },
+ "EURO-3C Consortium": {
+  "iso": "eu",
+  "country": "European Union"
  },
  "European Commission": {
   "site": "commission.europa.eu",
@@ -409,6 +458,26 @@
   "site": "eutelsat.com",
   "iso": "fr",
   "country": "France"
+ },
+ "EWE AG": {
+  "site": "www.ewe.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "EWE Hydrogen GmbH": {
+  "site": "www.ewe.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "EY": {
+  "site": "ey.com",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
+ "FENECON": {
+  "site": "fenecon.de",
+  "iso": "de",
+  "country": "Germany"
  },
  "Fincantieri": {
   "site": "fincantieri.com",
@@ -440,11 +509,6 @@
   "iso": "ae",
   "country": "United Arab Emirates"
  },
- "GIC": {
-  "site": "www.gic.com.sg",
-  "iso": "sg",
-  "country": "Singapore"
- },
  "Geely Automobile Holdings": {
   "site": "geelyauto.com.hk",
   "iso": "cn",
@@ -459,6 +523,11 @@
   "site": "gett.com",
   "iso": "gb",
   "country": "United Kingdom"
+ },
+ "GIC": {
+  "site": "www.gic.com.sg",
+  "iso": "sg",
+  "country": "Singapore"
  },
  "GlobalFoundries": {
   "site": "gf.com",
@@ -475,6 +544,11 @@
   "iso": "us",
   "country": "United States"
  },
+ "Grab Holdings": {
+  "site": "grab.com",
+  "iso": "sg",
+  "country": "Singapore"
+ },
  "Gradient Labs": {
   "site": "gradient-labs.ai",
   "iso": "gb",
@@ -482,6 +556,11 @@
  },
  "Great British Energy": {
   "site": "gbe.gov.uk",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
+ "Great Ormond Street Hospital": {
+  "site": "www.gosh.nhs.uk",
   "iso": "gb",
   "country": "United Kingdom"
  },
@@ -503,14 +582,31 @@
   "iso": "gb",
   "country": "United Kingdom"
  },
+ "Hyland": {
+  "site": "www.hyland.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "IBM": {
   "site": "ibm.com",
   "iso": "us",
   "country": "United States"
  },
+ "Iceland": {
+  "iso": "is",
+  "country": "Iceland"
+ },
+ "ielo": {
+  "iso": "fr",
+  "country": "France"
+ },
  "Ignite Next": {
   "iso": "de",
   "country": "Germany"
+ },
+ "INFINITEWARE": {
+  "iso": "bh",
+  "country": "Bahrain"
  },
  "Innovaccer": {
   "site": "innovaccer.com",
@@ -522,23 +618,33 @@
   "iso": "us",
   "country": "United States"
  },
- "Iceland": {
-  "iso": "is",
-  "country": "Iceland"
- },
  "Investors": {},
+ "iSelection": {
+  "iso": "fr",
+  "country": "France"
+ },
+ "JD Sports": {
+  "site": "www.jdsports.co.uk",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
+ "Joybuy": {
+  "site": "joybuy.com"
+ },
  "JPMorgan Payments": {
   "site": "jpmorgan.com",
   "iso": "us",
   "country": "United States"
  },
- "Joybuy": {
-  "site": "joybuy.com"
- },
  "K Health": {
   "site": "khealth.com",
   "iso": "us",
   "country": "United States"
+ },
+ "Klarna": {
+  "site": "klarna.com",
+  "iso": "se",
+  "country": "Sweden"
  },
  "KPMG": {
   "site": "kpmg.com",
@@ -549,19 +655,14 @@
   "iso": "fr",
   "country": "France"
  },
- "LBA Systems": {
-  "iso": "it",
-  "country": "Italy"
- },
- "LHV Bank": {
-  "site": "lhv.ee",
-  "iso": "ee",
-  "country": "Estonia"
- },
  "La Caisse": {
   "site": "lacaisse.com",
   "iso": "ca",
   "country": "Canada"
+ },
+ "LBA Systems": {
+  "iso": "it",
+  "country": "Italy"
  },
  "Leapmotor": {
   "site": "www.leapmotor.com",
@@ -574,6 +675,11 @@
   "iso": "it",
   "country": "Italy"
  },
+ "LHV Bank": {
+  "site": "lhv.ee",
+  "iso": "ee",
+  "country": "Estonia"
+ },
  "Lidl": {
   "site": "lidl.com",
   "iso": "de",
@@ -584,6 +690,16 @@
   "iso": "us",
   "country": "United States"
  },
+ "LVMH": {
+  "ties": [
+   {
+    "with": "Google Cloud",
+    "what": "Group data and AI platform across its maisons",
+    "verdict": "disqualifies",
+    "source": "https://blog.google/products/google-cloud/lvmh/"
+   }
+  ]
+ },
  "Lyft": {
   "site": "lyft.com",
   "iso": "us",
@@ -592,16 +708,6 @@
  "M Technologies": {
   "iso": "gr",
   "country": "Greece"
- },
- "METLEN Energy & Resources": {
-  "site": "metlengroup.com",
-  "iso": "gr",
-  "country": "Greece"
- },
- "MIX (Milan Internet Exchange)": {
-  "site": "mix-it.net",
-  "iso": "it",
-  "country": "Italy"
  },
  "Mastek": {
   "site": "mastek.com",
@@ -628,8 +734,18 @@
   "iso": "us",
   "country": "United States"
  },
+ "METLEN Energy & Resources": {
+  "site": "metlengroup.com",
+  "iso": "gr",
+  "country": "Greece"
+ },
  "Microsoft": {
   "site": "microsoft.com",
+  "iso": "us",
+  "country": "United States"
+ },
+ "Microsoft India": {
+  "site": "www.microsoft.com/en-in",
   "iso": "us",
   "country": "United States"
  },
@@ -638,20 +754,20 @@
   "iso": "fr",
   "country": "France"
  },
- "NOBA Bank Group": {
-  "site": "noba.bank",
-  "iso": "se",
-  "country": "Sweden"
+ "MIX (Milan Internet Exchange)": {
+  "site": "mix-it.net",
+  "iso": "it",
+  "country": "Italy"
  },
- "NVIDIA": {
-  "site": "nvidia.com",
-  "iso": "us",
-  "country": "United States"
- },
- "NXP Semiconductors": {
-  "site": "nxp.com",
+ "Mollie": {
+  "site": "mollie.com",
   "iso": "nl",
   "country": "Netherlands"
+ },
+ "Mozilla": {
+  "site": "www.mozilla.org",
+  "iso": "us",
+  "country": "United States"
  },
  "Naked Energy": {
   "site": "nakedenergy.co.uk",
@@ -716,6 +832,21 @@
   "iso": "us",
   "country": "United States"
  },
+ "NOBA Bank Group": {
+  "site": "noba.bank",
+  "iso": "se",
+  "country": "Sweden"
+ },
+ "nobilia": {
+  "site": "nobilia.de",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "Nokia": {
+  "site": "nokia.com",
+  "iso": "fi",
+  "country": "Finland"
+ },
  "Nordax Bank": {
   "site": "nordaxgroup.com",
   "iso": "se",
@@ -730,13 +861,43 @@
   "iso": "dk",
   "country": "Denmark"
  },
+ "Nscale": {
+  "site": "nscale.com",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
+ "NVIDIA": {
+  "site": "nvidia.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "Nvidia": {
   "site": "nvidia.com",
   "iso": "us",
   "country": "United States"
  },
+ "NXP Semiconductors": {
+  "site": "nxp.com",
+  "iso": "nl",
+  "country": "Netherlands"
+ },
+ "Octopia": {
+  "site": "www.octopia.com",
+  "iso": "fr",
+  "country": "France"
+ },
+ "OnBuy": {
+  "site": "www.onbuy.com",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
  "OpenAI": {
   "site": "openai.com",
+  "iso": "us",
+  "country": "United States"
+ },
+ "OpenEvidence": {
+  "site": "www.openevidence.com",
   "iso": "us",
   "country": "United States"
  },
@@ -765,6 +926,11 @@
   "iso": "de",
   "country": "Germany"
  },
+ "Oura": {
+  "site": "ouraring.com",
+  "iso": "fi",
+  "country": "Finland"
+ },
  "Pentagon": {
   "site": "defense.gov",
   "iso": "us",
@@ -773,6 +939,11 @@
  "Perl": {
   "iso": "fr",
   "country": "France"
+ },
+ "Petros": {
+  "site": "petros.com.my",
+  "iso": "my",
+  "country": "Malaysia"
  },
  "PingPong": {
   "site": "pingpongx.com",
@@ -810,6 +981,16 @@
   "iso": "us",
   "country": "United States"
  },
+ "Puig": {
+  "ties": [
+   {
+    "with": "none found",
+    "what": "No group-level cloud partner in public sources; evidence is absence plus a job post",
+    "verdict": "caveat",
+    "source": ""
+   }
+  ]
+ },
  "PwC": {
   "site": "pwc.com",
   "iso": "gb",
@@ -825,15 +1006,20 @@
   "iso": "us",
   "country": "United States"
  },
- "ROLLER": {
-  "site": "roller.software",
-  "iso": "au",
-  "country": "Australia"
- },
  "Raiffeisen": {
   "site": "rbinternational.com",
   "iso": "at",
   "country": "Austria"
+ },
+ "Ratepay": {
+  "site": "ratepay.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "Rebellions": {
+  "site": "rebellions.ai",
+  "iso": "kr",
+  "country": "South Korea"
  },
  "Reflection AI": {
   "site": "reflection.ai",
@@ -859,6 +1045,50 @@
   "iso": "ua",
   "country": "Ukraine"
  },
+ "ROLLER": {
+  "site": "roller.software",
+  "iso": "au",
+  "country": "Australia"
+ },
+ "Saft": {
+  "site": "www.saftbatteries.com",
+  "iso": "fr",
+  "country": "France"
+ },
+ "Sage": {
+  "site": "sage.com",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
+ "Sainsbury's": {
+  "site": "www.sainsburys.co.uk",
+  "iso": "gb",
+  "country": "United Kingdom"
+ },
+ "Salesforce": {
+  "site": "salesforce.com",
+  "iso": "us",
+  "country": "United States"
+ },
+ "Salesupply": {
+  "iso": "nl",
+  "country": "Netherlands"
+ },
+ "Samaipata": {
+  "site": "samaipata.vc",
+  "iso": "es",
+  "country": "Spain"
+ },
+ "Samhita-CGF": {
+  "site": "www.samhita.org",
+  "iso": "in",
+  "country": "India"
+ },
+ "Santander": {
+  "site": "santander.com",
+  "iso": "es",
+  "country": "Spain"
+ },
  "SAP": {
   "site": "sap.com",
   "iso": "de",
@@ -873,50 +1103,6 @@
   "site": "www.sbigroup.co.jp",
   "iso": "jp",
   "country": "Japan"
- },
- "SEALSQ": {
-  "site": "sealsq.com",
-  "iso": "ch",
-  "country": "Switzerland"
- },
- "SIBS-MB WAY": {
-  "site": "sibs.com",
-  "iso": "pt",
-  "country": "Portugal"
- },
- "SOCOMEC": {
-  "site": "socomec.com",
-  "iso": "fr",
-  "country": "France"
- },
- "SUSS MicroTec": {
-  "site": "suss.com",
-  "iso": "de",
-  "country": "Germany"
- },
- "Saft": {
-  "site": "www.saftbatteries.com",
-  "iso": "fr",
-  "country": "France"
- },
- "Sage": {
-  "site": "sage.com",
-  "iso": "gb",
-  "country": "United Kingdom"
- },
- "Salesforce": {
-  "site": "salesforce.com",
-  "iso": "us",
-  "country": "United States"
- },
- "Salesupply": {
-  "iso": "nl",
-  "country": "Netherlands"
- },
- "Santander": {
-  "site": "santander.com",
-  "iso": "es",
-  "country": "Spain"
  },
  "Schaeffler": {
   "site": "www.schaeffler.com",
@@ -933,20 +1119,50 @@
   "iso": "de",
   "country": "Germany"
  },
+ "SEALSQ": {
+  "site": "sealsq.com",
+  "iso": "ch",
+  "country": "Switzerland"
+ },
  "ServiceNow": {
   "site": "servicenow.com",
   "iso": "us",
   "country": "United States"
+ },
+ "Shiseido": {
+  "ties": [
+   {
+    "with": "single cloud operator",
+    "what": "Procurement requires picking one cloud operator, so a Microsoft-style group deal conflicts",
+    "verdict": "disqualifies",
+    "source": ""
+   }
+  ]
+ },
+ "SIBS-MB WAY": {
+  "site": "sibs.com",
+  "iso": "pt",
+  "country": "Portugal"
+ },
+ "Siemens": {
+  "site": "siemens.com",
+  "iso": "de",
+  "country": "Germany"
  },
  "SiPearl": {
   "site": "sipearl.com",
   "iso": "fr",
   "country": "France"
  },
- "Siemens": {
-  "site": "siemens.com",
-  "iso": "de",
-  "country": "Germany"
+ "SK Telecom": {
+  "site": "sktelecom.com",
+  "iso": "kr",
+  "country": "South Korea"
+ },
+ "Skeleton Technologies": {
+  "site": "skeletontech.com",
+  "iso": "ee",
+  "country": "Estonia"
  },
  "Skroutz": {
   "site": "skroutz.gr",
@@ -958,10 +1174,19 @@
   "iso": "us",
   "country": "United States"
  },
+ "SOCOMEC": {
+  "site": "socomec.com",
+  "iso": "fr",
+  "country": "France"
+ },
  "SoftBank Group": {
   "site": "group.softbank",
   "iso": "jp",
   "country": "Japan"
+ },
+ "Solarigo Systems": {
+  "iso": "fi",
+  "country": "Finland"
  },
  "Solaris": {
   "site": "solarisgroup.com",
@@ -988,6 +1213,11 @@
   "iso": "nl",
   "country": "Netherlands"
  },
+ "SUSS MicroTec": {
+  "site": "suss.com",
+  "iso": "de",
+  "country": "Germany"
+ },
  "Switzerland": {
   "iso": "ch",
   "country": "Switzerland"
@@ -997,30 +1227,35 @@
   "iso": "us",
   "country": "United States"
  },
- "TKMS": {
-  "site": "www.tkms.com",
-  "iso": "de",
-  "country": "Germany"
- },
- "TPG": {
-  "site": "tpg.com",
-  "iso": "us",
-  "country": "United States"
- },
- "TSMC": {
-  "site": "tsmc.com",
-  "iso": "tw",
-  "country": "Taiwan"
- },
  "Tata Motors": {
   "site": "www.tatamotors.com",
   "iso": "in",
   "country": "India"
  },
+ "Tec-Do": {
+  "site": "www.tec-do.com",
+  "iso": "cn",
+  "country": "China"
+ },
  "Telefónica": {
   "site": "telefonica.com",
   "iso": "es",
   "country": "Spain"
+ },
+ "Telia": {
+  "site": "teliacompany.com",
+  "iso": "se",
+  "country": "Sweden"
+ },
+ "Tencent Cloud": {
+  "site": "www.tencentcloud.com",
+  "iso": "cn",
+  "country": "China"
+ },
+ "TensorWave": {
+  "site": "tensorwave.com",
+  "iso": "us",
+  "country": "United States"
  },
  "TerraPay": {
   "site": "terrapay.com",
@@ -1029,6 +1264,11 @@
  },
  "The Clearing House": {
   "site": "theclearinghouse.org",
+  "iso": "us",
+  "country": "United States"
+ },
+ "The Walt Disney Company": {
+  "site": "thewaltdisneycompany.com",
   "iso": "us",
   "country": "United States"
  },
@@ -1046,20 +1286,30 @@
   "iso": "fi",
   "country": "Finland"
  },
+ "TKMS": {
+  "site": "www.tkms.com",
+  "iso": "de",
+  "country": "Germany"
+ },
  "TotalEnergies": {
   "site": "totalenergies.com",
   "iso": "fr",
   "country": "France"
+ },
+ "TPG": {
+  "site": "tpg.com",
+  "iso": "us",
+  "country": "United States"
  },
  "Tredence": {
   "site": "tredence.com",
   "iso": "us",
   "country": "United States"
  },
- "US Government": {
-  "site": "usa.gov",
-  "iso": "us",
-  "country": "United States"
+ "TSMC": {
+  "site": "tsmc.com",
+  "iso": "tw",
+  "country": "Taiwan"
  },
  "Uber": {
   "site": "uber.com",
@@ -1070,6 +1320,21 @@
   "site": "unicreditgroup.eu",
   "iso": "it",
   "country": "Italy"
+ },
+ "Unilever": {
+  "ties": [
+   {
+    "with": "Google Cloud",
+    "what": "Five-year AI and data backbone deal; Google Cloud replaced Azure as cloud of choice",
+    "verdict": "disqualifies",
+    "source": "https://computerweekly.com/news/366639143/Unilever-adds-more-Google-Cloud-as-backbone-for-AI"
+   }
+  ]
+ },
+ "US Government": {
+  "site": "usa.gov",
+  "iso": "us",
+  "country": "United States"
  },
  "Verbund AG": {
   "site": "verbund.com",
@@ -1111,12 +1376,25 @@
   "iso": "se",
   "country": "Sweden"
  },
+ "WebMD Health Services": {
+  "site": "www.webmdhealthservices.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "Wero": {
   "site": "www.wero-wallet.eu",
   "iso": "eu",
   "country": "European Union"
  },
  "Widem Logistics": {},
+ "Wilco": {
+  "iso": "es",
+  "country": "Spain"
+ },
+ "Wisol": {
+  "iso": "fi",
+  "country": "Finland"
+ },
  "Wix": {
   "site": "wix.com",
   "iso": "il",
@@ -1126,168 +1404,5 @@
   "site": "zscaler.com",
   "iso": "us",
   "country": "United States"
- },
- "iSelection": {
-  "iso": "fr",
-  "country": "France"
- },
- "ielo": {
-  "iso": "fr",
-  "country": "France"
- },
- "nobilia": {
-  "site": "nobilia.de",
-  "iso": "de",
-  "country": "Germany"
- },
- "Unilever": {
-  "ties": [
-   {
-    "with": "Google Cloud",
-    "what": "Five-year AI and data backbone deal; Google Cloud replaced Azure as cloud of choice",
-    "verdict": "disqualifies",
-    "source": "https://computerweekly.com/news/366639143/Unilever-adds-more-Google-Cloud-as-backbone-for-AI"
-   }
-  ]
- },
- "LVMH": {
-  "ties": [
-   {
-    "with": "Google Cloud",
-    "what": "Group data and AI platform across its maisons",
-    "verdict": "disqualifies",
-    "source": "https://blog.google/products/google-cloud/lvmh/"
-   }
-  ]
- },
- "Amorepacific": {
-  "ties": [
-   {
-    "with": "AWS",
-    "what": "Expanded AI partnership; also a KT-built R&D AI platform (July 2026)",
-    "verdict": "disqualifies",
-    "source": "https://www.apgroup.com/int/en/news/2026-05-22-1.html"
-   }
-  ]
- },
- "Diageo": {
-  "ties": [
-   {
-    "with": "SAP / IBM",
-    "what": "Five-year programme across 180 countries; no hyperscaler named; AWS podcast appearance without detail",
-    "verdict": "caveat",
-    "source": ""
-   }
-  ]
- },
- "Puig": {
-  "ties": [
-   {
-    "with": "none found",
-    "what": "No group-level cloud partner in public sources; evidence is absence plus a job post",
-    "verdict": "caveat",
-    "source": ""
-   }
-  ]
- },
- "Shiseido": {
-  "ties": [
-   {
-    "with": "single cloud operator",
-    "what": "Procurement requires picking one cloud operator, so a Microsoft-style group deal conflicts",
-    "verdict": "disqualifies",
-    "source": ""
-   }
-  ]
- },
- "Nokia": {
-  "site": "nokia.com",
-  "iso": "fi",
-  "country": "Finland"
- },
- "Nscale": {
-  "site": "nscale.com",
-  "iso": "gb",
-  "country": "United Kingdom"
- },
- "Skeleton Technologies": {
-  "site": "skeletontech.com",
-  "iso": "ee",
-  "country": "Estonia"
- },
- "Telia": {
-  "site": "teliacompany.com",
-  "iso": "se",
-  "country": "Sweden"
- },
- "American Express": {
-  "site": "americanexpress.com",
-  "iso": "us",
-  "country": "United States"
- },
- "FENECON": {
-  "site": "fenecon.de",
-  "iso": "de",
-  "country": "Germany"
- },
- "A123 Systems": {
-  "site": "www.a123systems.com",
-  "iso": "us",
-  "country": "United States"
- },
- "Oura": {
-  "site": "ouraring.com",
-  "iso": "fi",
-  "country": "Finland"
- },
- "Counsel Health": {
-  "site": "counselhealth.com",
-  "iso": "us",
-  "country": "United States"
- },
- "Grab Holdings": {
-  "site": "grab.com",
-  "iso": "sg",
-  "country": "Singapore"
- },
- "Petros": {
-  "site": "petros.com.my",
-  "iso": "my",
-  "country": "Malaysia"
- },
- "The Walt Disney Company": {
-  "site": "thewaltdisneycompany.com",
-  "iso": "us",
-  "country": "United States"
- },
- "Affirm": {
-  "site": "affirm.com",
-  "iso": "us",
-  "country": "United States"
- },
- "Ratepay": {
-  "site": "ratepay.com",
-  "iso": "de",
-  "country": "Germany"
- },
- "Rebellions": {
-  "site": "rebellions.ai",
-  "iso": "kr",
-  "country": "South Korea"
- },
- "SK Telecom": {
-  "site": "sktelecom.com",
-  "iso": "kr",
-  "country": "South Korea"
- },
- "Klarna": {
-  "site": "klarna.com",
-  "iso": "se",
-  "country": "Sweden"
- },
- "Mollie": {
-  "site": "mollie.com",
-  "iso": "nl",
-  "country": "Netherlands"
  }
 }
