@@ -51,30 +51,6 @@
 
 ## Companies missing from company-directory.json
 
-- Tec-Do
-- Tencent Cloud
-- OnBuy
-- Octopia
-- Solarigo Systems
-- Wisol
-- Ensto Maviko
-- Sainsbury's
-- Argos
-- JD Sports
-- Great Ormond Street Hospital
-- Hyland
-- Bahrain Bourse
-- INFINITEWARE
-- Atal Innovation Mission
-- Microsoft India
-- Samhita-CGF
-- Wilco
-- Samaipata
-- DarioHealth
-- WebMD Health Services
-- TensorWave
-- OpenEvidence
-- Mozilla
 
 ## Companies without an HQ country (no flag)
 
@@ -87,6 +63,11 @@
 
 ## Companies without a website (chip not clickable)
 
+- Solarigo Systems
+- Wisol
+- Ensto Maviko
+- INFINITEWARE
+- Wilco
 - Ignite Next
 - Roboneers
 - M Technologies
