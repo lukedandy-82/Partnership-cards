@@ -237,7 +237,7 @@
   "iso": "us",
   "country": "United States"
  },
- "BPCE Solutions immobilières": {
+ "BPCE Solutions immobili\u00e8res": {
   "iso": "fr",
   "country": "France"
  },
@@ -347,7 +347,7 @@
   "iso": "us",
   "country": "United States"
  },
- "Dassault Systèmes": {
+ "Dassault Syst\u00e8mes": {
   "site": "3ds.com",
   "iso": "fr",
   "country": "France"
@@ -417,6 +417,7 @@
   "country": "Luxembourg"
  },
  "Ensto Maviko": {
+  "site": "www.ensto.com",
   "iso": "fi",
   "country": "Finland"
  },
@@ -430,7 +431,7 @@
   "iso": "be",
   "country": "Belgium"
  },
- "Estée Lauder Companies": {
+ "Est\u00e9e Lauder Companies": {
   "site": "elcompanies.com",
   "iso": "us",
   "country": "United States"
@@ -601,10 +602,12 @@
   "country": "France"
  },
  "Ignite Next": {
+  "site": "ignitenext.com",
   "iso": "de",
   "country": "Germany"
  },
  "INFINITEWARE": {
+  "site": "infiniteware.com",
   "iso": "bh",
   "country": "Bahrain"
  },
@@ -746,7 +749,8 @@
  },
  "Microsoft India": {
   "site": "www.microsoft.com/en-in",
-  "iso": "in", "hq": "us",
+  "iso": "in",
+  "hq": "us",
   "country": "India"
  },
  "Mistral AI": {
@@ -1042,6 +1046,7 @@
   "country": "United States"
  },
  "Roboneers": {
+  "site": "roboneers.net",
   "iso": "ua",
   "country": "Ukraine"
  },
@@ -1185,6 +1190,7 @@
   "country": "Japan"
  },
  "Solarigo Systems": {
+  "site": "www.solarigo.fi",
   "iso": "fi",
   "country": "Finland"
  },
@@ -1237,7 +1243,7 @@
   "iso": "cn",
   "country": "China"
  },
- "Telefónica": {
+ "Telef\u00f3nica": {
   "site": "telefonica.com",
   "iso": "es",
   "country": "Spain"
@@ -1388,10 +1394,12 @@
  },
  "Widem Logistics": {},
  "Wilco": {
+  "site": "wilco.ai",
   "iso": "es",
   "country": "Spain"
  },
  "Wisol": {
+  "site": "www.wisol.fi",
   "iso": "fi",
   "country": "Finland"
  },
