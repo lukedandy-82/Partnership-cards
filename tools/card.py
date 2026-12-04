@@ -14,10 +14,13 @@ def build(c):
     chips=''.join(f'<div class="chip" style="background:{x["color"]}"><img class="fl" src="{flag(x["iso"])}">{E(x["badge"])}</div>' + ('<div class="x">×</div>' if i<len(cs)-1 else '') for i,x in enumerate(cs))
     metrics=''.join(f'<div class="m"><div class="mv">{E(a)}</div><div class="ml">{E(b)}</div></div>' for a,b in c['metrics'])
     def col(x,items): return f'<div class="col"><div class="ch" style="background:{x["color"]}">{E(x["name"])}</div>'+''.join(f'<div class="b"><span class="n">{i+1}</span><span>{E(t)}</span></div>' for i,t in enumerate(items))+'</div>'
-    assert len(c['gets'])==len(cs), 'What Each Gets needs one column per company chip'
-    gets='<div class="dv"></div>'.join(col(x,g) for x,g in zip(cs,c['gets']))
+    gc=c.get('getsCols')  # optional: columns that group companies (e.g. Meta + "14 UK partners"); default = one per chip
+    if gc: gets='<div class="dv"></div>'.join(col(x,x['items']) for x in gc)
+    else:
+        assert len(c['gets'])==len(cs), 'What Each Gets needs one column per company chip'
+        gets='<div class="dv"></div>'.join(col(x,g) for x,g in zip(cs,c['gets']))
     impl=''.join(f'<div class="b2"><span class="n">{i+1}</span><span>{E(t)}</span></div>' for i,t in enumerate(c['implications']))
-    ppl=''.join(f'<div class="p"><div class="av" style="background:{x["color"]}">{E("?" if p[0].startswith("Not ") else "".join(w[0] for w in p[0].replace("Dr. ","").replace("Dr ","").split()[:2]))}</div><div><div class="pn" style="background:{x["color"]}">{E(p[0])}</div><div class="pr">{E(p[1])}</div></div></div>' for x,p in zip(cs,c['people']))
+    ppl=''.join(f'<div class="p"><div class="av" style="background:{x["color"]}">{E("?" if p[0].startswith("Not ") else "".join(w[0] for w in p[0].replace("Dr. ","").replace("Dr ","").split()[:2]))}</div><div><div class="pn" style="background:{x["color"]}">{E(p[0])}</div><div class="pr">{E(p[1])}</div></div></div>' for x,p in zip(cs,c.get('people',[])))
     pa=c.get('partners')
     par=''
     if pa:
@@ -67,10 +70,10 @@ h1{{font-size:38px;font-weight:700;margin-bottom:10px}}.sub{{font-size:26px;font
 </style></head><body>
 <div class="top"><div class="pills"><div class="pill cat">{E(c['category'])}</div><div class="pill">{E(c['region'])}</div></div><div class="dt">Announced<b>{E(c['date'])}</b></div></div>
 <div class="hero"><div class="stage">{E(c['stage'].upper())}</div><div class="chips">{chips}</div><div class="sub">{E(c['sub'])}</div></div>
-<div class="sec"><div class="band"><span class="ico">#</span>KEY METRICS</div><div class="ms">{metrics}</div>
-{par}{mkt}<div class="band"><span class="ico">⇄</span>WHAT EACH GETS</div><div class="gets">{gets}</div>
+<div class="sec">{par if c.get('partnersFirst') else ''}<div class="band"><span class="ico">#</span>KEY METRICS</div><div class="ms">{metrics}</div>
+{'' if c.get('partnersFirst') else par}{mkt}<div class="band"><span class="ico">⇄</span>WHAT EACH GETS</div><div class="gets">{gets}</div>
 <div class="band"><span class="ico">→</span>STRATEGIC IMPLICATIONS</div><div class="impl">{impl}</div></div>
-<div class="ppl"><div class="pl">KEY PEOPLE</div><div class="pr2">{ppl}</div></div>
+{('<div class="ppl"><div class="pl">KEY PEOPLE</div><div class="pr2">'+ppl+'</div></div>') if c.get("people") else ''}
 <div class="ft"><img src="{logo()}"><div class="t"><b>GcTechAllies</b><span>Weekly Partnership Digest</span></div><i>gctechallies.com/partnerships</i></div>
 </body></html>'''
 if __name__=='__main__':
