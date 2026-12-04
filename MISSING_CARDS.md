@@ -63,13 +63,6 @@
 
 ## Companies without a website (chip not clickable)
 
-- Solarigo Systems
-- Wisol
-- Ensto Maviko
-- INFINITEWARE
-- Wilco
-- Ignite Next
-- Roboneers
 - M Technologies
 - HOUTRIS
 - LBA Systems
