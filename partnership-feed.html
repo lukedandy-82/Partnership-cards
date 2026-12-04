@@ -300,6 +300,12 @@
     a.chip, .chip { min-height: 34px; }
     .src { display: inline-flex; align-items: center; min-height: 44px; }
   }
+  /* Desktop: show the result count on the Date row instead of its own row */
+  @media (min-width: 641px) {
+    .result-bar { height: 0; padding: 0 16px; border: 0; overflow: visible; background: transparent; justify-content: flex-end; transform: translateY(-34px); position: relative; z-index: 2; pointer-events: none; }
+    .result-bar > * { pointer-events: auto; }
+    .result-bar #reset-btn { order: -1; }
+  }
 </style>
 </head>
 <body>
