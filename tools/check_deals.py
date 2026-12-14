@@ -16,6 +16,8 @@ Feed rules (WARN):
   - Similar Deals that point to our own cards are in the same industry,
     or are labelled "Same approach"
   - All-EU deals carry the Build EUStack flag (euTech)
+  - Who Is Impacted, Who Can Replicate and Similar Deals each have at least
+    two entries (checked on the card specs passed in; counted for the feed)
 """
 import json, os, sys
 
@@ -24,7 +26,11 @@ ROOT = os.path.dirname(HERE)
 STAGES = {"Letter of Intent", "MoU", "Signed", "Launched", "Expanded", "Acquisition", "Regulatory approval"}
 EU = {"at","be","bg","hr","cy","cz","dk","ee","fi","fr","de","gr","hu","ie","it","lv","lt","lu","mt","nl","pl","pt","ro","sk","si","es","se"}
 
+SECTIONS = ("whoIsImpacted", "whoCanReplicate", "similarDeals")
 fails, warns = [], []
+
+def count(deal, field):
+    return len([l for l in (deal.get(field) or "").splitlines() if l.strip()])
 
 def check_card(slug, c):
     n = len(c["companies"])
@@ -48,6 +54,9 @@ for path in sys.argv[1:]:
         cms = d.get("cms") or {}
         if isos and isos <= EU and cms and not cms.get("euTech"):
             warns.append(f"{d['slug']}: all companies are EU-based but euTech is false")
+        for field in SECTIONS:
+            if cms and count(cms, field) < 2:
+                warns.append(f"{d['slug']}: {field} has {count(cms, field)} entries (standard: at least 2)")
         for line in (cms.get("similarDeals") or "").splitlines():
             parts = [p.strip() for p in line.split("|")]
             if len(parts) >= 5 and parts[3] in by_slug and not parts[4].lower().startswith("same approach"):
@@ -57,6 +66,11 @@ for path in sys.argv[1:]:
 missing = [d["slug"] for d in feed if not d.get("cardImageUrl")]
 for s in missing:
     warns.append(f"feed: {s} has no card image")
+
+for field in SECTIONS:
+    n = sum(count(d, field) < 2 for d in feed)
+    if n:
+        warns.append(f"feed: {n} deals have fewer than 2 entries in {field}")
 
 for f in fails: print("FAIL", f)
 for w in warns: print("WARN", w)

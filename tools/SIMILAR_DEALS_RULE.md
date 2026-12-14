@@ -7,3 +7,8 @@ Every deal gets a vertical and a segment (see `T` in similar_deals.py), e.g. Pay
 3. Prefer deals that are already cards in our feed (link "our card"); otherwise use an external source.
 4. 2-3 entries per deal. Each entry carries a label: "Same segment · X", "Same industry · X" or "Same approach · Y".
 5. Before listing, ask: would a reader in this industry call these the same kind of deal?
+
+## Minimum per section (set 14 December 2026)
+
+Who Is Impacted, Who Can Replicate This Model and Similar Deals each need at least 2 entries, one per line.
+Check impacted names against the deal companies' own partners and suppliers before publishing: a partner or customer is not a rival.
