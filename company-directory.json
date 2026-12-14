@@ -315,7 +315,7 @@
   "country": "United Kingdom"
  },
  "China Mobile International": {
-  "site": "cmi.chinamobile.com",
+  "site": "www.cmi.chinamobile.com/en",
   "iso": "cn",
   "country": "China"
  },
@@ -330,7 +330,7 @@
   "country": "United States"
  },
  "Cloverleaf Infrastructure": {
-  "site": "cloverleaf.net",
+  "site": "cloverleafinfra.com",
   "iso": "us",
   "country": "United States"
  },
@@ -1388,7 +1388,7 @@
   "country": "Finland"
  },
  "TKMS": {
-  "site": "www.tkms.com",
+  "site": "www.tkmsgroup.com",
   "iso": "de",
   "country": "Germany"
  },
