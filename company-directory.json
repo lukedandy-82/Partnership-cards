@@ -42,6 +42,11 @@
   "iso": "fr",
   "country": "France"
  },
+ "Affidea": {
+  "site": "affidea.com",
+  "iso": "nl",
+  "country": "Netherlands"
+ },
  "Affirm": {
   "site": "affirm.com",
   "iso": "us",
@@ -61,6 +66,11 @@
   "site": "airplus.com",
   "iso": "de",
   "country": "Germany"
+ },
+ "ALSO": {
+  "site": "also.com",
+  "iso": "ch",
+  "country": "Switzerland"
  },
  "Altris AB": {
   "site": "altris.se",
@@ -137,6 +147,11 @@
   "iso": "de",
   "country": "Germany"
  },
+ "ASML": {
+  "site": "asml.com",
+  "iso": "nl",
+  "country": "Netherlands"
+ },
  "Atal Innovation Mission": {
   "site": "aim.gov.in",
   "iso": "in",
@@ -146,6 +161,11 @@
   "site": "atlassian.com",
   "iso": "au",
   "country": "Australia"
+ },
+ "Auchan Retail": {
+  "site": "auchan-retail.com",
+  "iso": "fr",
+  "country": "France"
  },
  "AWS": {
   "site": "aws.amazon.com",
@@ -217,6 +237,11 @@
   "iso": "pl",
   "country": "Poland"
  },
+ "BMW": {
+  "site": "bmwgroup.com",
+  "iso": "de",
+  "country": "Germany"
+ },
  "Bolt": {
   "site": "bolt.eu",
   "iso": "ee",
@@ -269,6 +294,11 @@
   "iso": "us",
   "country": "United States"
  },
+ "Canal+": {
+  "site": "canalplusgroup.com",
+  "iso": "fr",
+  "country": "France"
+ },
  "Capacity LLC": {
   "site": "capacity.com",
   "iso": "us",
@@ -283,6 +313,11 @@
   "site": "checkout.com",
   "iso": "gb",
   "country": "United Kingdom"
+ },
+ "China Mobile International": {
+  "site": "cmi.chinamobile.com",
+  "iso": "cn",
+  "country": "China"
  },
  "Cisco": {
   "site": "cisco.com",
@@ -336,6 +371,11 @@
   "site": "crowdstrike.com",
   "iso": "us",
   "country": "United States"
+ },
+ "CUMI": {
+  "site": "cumi-murugappa.com",
+  "iso": "in",
+  "country": "India"
  },
  "CVC Capital Partners": {
   "site": "cvc.com",
@@ -397,6 +437,11 @@
   "iso": "cz",
   "country": "Czech Republic"
  },
+ "du": {
+  "site": "du.ae",
+  "iso": "ae",
+  "country": "United Arab Emirates"
+ },
  "DZ Bank": {
   "site": "dzbank.com",
   "iso": "de",
@@ -431,6 +476,11 @@
   "iso": "be",
   "country": "Belgium"
  },
+ "Ericsson": {
+  "site": "ericsson.com",
+  "iso": "se",
+  "country": "Sweden"
+ },
  "Est\u00e9e Lauder Companies": {
   "site": "elcompanies.com",
   "iso": "us",
@@ -444,6 +494,11 @@
   "site": "commission.europa.eu",
   "iso": "eu",
   "country": "European Union"
+ },
+ "European Energy": {
+  "site": "europeanenergy.com",
+  "iso": "dk",
+  "country": "Denmark"
  },
  "European Payments Council": {
   "site": "europeanpaymentscouncil.eu",
@@ -509,6 +564,11 @@
   "site": "g42.ai",
   "iso": "ae",
   "country": "United Arab Emirates"
+ },
+ "Geely": {
+  "site": "global.geely.com",
+  "iso": "cn",
+  "country": "China"
  },
  "Geely Automobile Holdings": {
   "site": "geelyauto.com.hk",
@@ -583,6 +643,11 @@
   "iso": "gb",
   "country": "United Kingdom"
  },
+ "Hybrid Greentech": {
+  "site": "hybridgreentech.com",
+  "iso": "dk",
+  "country": "Denmark"
+ },
  "Hyland": {
   "site": "www.hyland.com",
   "iso": "us",
@@ -603,6 +668,11 @@
  },
  "Ignite Next": {
   "site": "ignitenext.com",
+  "iso": "de",
+  "country": "Germany"
+ },
+ "Infineon": {
+  "site": "infineon.com",
   "iso": "de",
   "country": "Germany"
  },
@@ -722,6 +792,11 @@
   "iso": "us",
   "country": "United States"
  },
+ "Mayo Clinic": {
+  "site": "mayoclinic.org",
+  "iso": "us",
+  "country": "United States"
+ },
  "McKinsey": {
   "site": "mckinsey.com",
   "iso": "us",
@@ -772,6 +847,11 @@
   "site": "www.mozilla.org",
   "iso": "us",
   "country": "United States"
+ },
+ "N26": {
+  "site": "n26.com",
+  "iso": "de",
+  "country": "Germany"
  },
  "Naked Energy": {
   "site": "nakedenergy.co.uk",
@@ -1030,6 +1110,11 @@
   "iso": "us",
   "country": "United States"
  },
+ "Renault Group": {
+  "site": "renaultgroup.com",
+  "iso": "fr",
+  "country": "France"
+ },
  "Revolut": {
   "site": "revolut.com",
   "iso": "gb",
@@ -1054,6 +1139,11 @@
   "site": "roller.software",
   "iso": "au",
   "country": "Australia"
+ },
+ "RTL AdAlliance": {
+  "site": "rtl-adalliance.com",
+  "iso": "lu",
+  "country": "Luxembourg"
  },
  "Saft": {
   "site": "www.saftbatteries.com",
@@ -1158,6 +1248,11 @@
   "site": "sipearl.com",
   "iso": "fr",
   "country": "France"
+ },
+ "SITA": {
+  "site": "sita.co.za",
+  "iso": "za",
+  "country": "South Africa"
  },
  "SK Telecom": {
   "site": "sktelecom.com",
@@ -1381,6 +1476,11 @@
   "site": "volvocars.com",
   "iso": "se",
   "country": "Sweden"
+ },
+ "Vusion": {
+  "site": "vusion.com",
+  "iso": "fr",
+  "country": "France"
  },
  "WebMD Health Services": {
   "site": "www.webmdhealthservices.com",
