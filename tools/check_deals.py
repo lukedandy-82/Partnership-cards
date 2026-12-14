@@ -45,6 +45,12 @@ def check_card(slug, c):
     isos = {x.get("iso") for x in c["companies"]}
     return isos
 
+import re
+DATED = re.compile(r"\((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}\)$")
+def undated(row):
+    lines = [l for l in (row.get("similarDeals") or "").splitlines() if l.strip()]
+    return [l.split("|")[0].strip() for l in lines if len(l.split("|")) > 1 and not DATED.search(l.split("|")[1].strip())]
+
 feed = json.load(open(os.path.join(ROOT, "partnerships-data.json")))
 by_slug = {d["slug"]: d for d in feed}
 
@@ -57,6 +63,8 @@ for path in sys.argv[1:]:
         for field in SECTIONS:
             if cms and count(cms, field) < 2:
                 warns.append(f"{d['slug']}: {field} has {count(cms, field)} entries (standard: at least 2)")
+        for name in undated(cms):
+            warns.append(f"{d['slug']}: similar deal {name} has no date")
         for line in (cms.get("similarDeals") or "").splitlines():
             parts = [p.strip() for p in line.split("|")]
             if len(parts) >= 5 and parts[3] in by_slug and not parts[4].lower().startswith("same approach"):
@@ -71,6 +79,10 @@ for field in SECTIONS:
     n = sum(count(d, field) < 2 for d in feed)
     if n:
         warns.append(f"feed: {n} deals have fewer than 2 entries in {field}")
+
+for d in feed:
+    for name in undated(d):
+        warns.append(f"feed: {d['slug']}: similar deal {name} has no date")
 
 for f in fails: print("FAIL", f)
 for w in warns: print("WARN", w)

@@ -12,3 +12,8 @@ Every deal gets a vertical and a segment (see `T` in similar_deals.py), e.g. Pay
 
 Who Is Impacted, Who Can Replicate This Model and Similar Deals each need at least 2 entries, one per line.
 Check impacted names against the deal companies' own partners and suppliers before publishing: a partner or customer is not a rival.
+
+## Date on every similar deal (set 14 December 2026)
+
+End each entry's description with the month the deal was announced, e.g. "Card agreement covering 13 banks (May 2023)".
+Our own cards use the feed's announcement date. External deals use the date on the linked source; if no date can be verified, pick another source or another deal.
