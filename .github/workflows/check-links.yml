@@ -1,0 +1,31 @@
+name: Check feed links
+
+# Run by hand before publishing: Actions -> Check feed links -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Treat problems on deals before this date as backlog (YYYY-MM-DD, 0000 = check everything)"
+        default: "0000"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check every link live
+        env:
+          SINCE: ${{ inputs.since }}
+        run: |
+          set -o pipefail
+          python tools/check_links.py --live --since "$SINCE" | tee report.txt
+      - name: Show the report on the run page
+        if: always()
+        run: |
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

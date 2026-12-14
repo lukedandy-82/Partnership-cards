@@ -3,7 +3,8 @@
 usage: check_links.py [--since YYYY-MM-DD] [--live]
 Structural checks (always): company chips have a website in company-directory.json; sourceUrl present/https;
  similarDeals lines well-formed, our-card slugs exist; shareUrl == /deal/<slug>; cardImageUrl present.
---live: GET every unique URL (sourceUrl, company sites, external similar-deal links). Hosts the sandbox
+--live: GET every unique URL (sourceUrl, company sites, external similar-deal links). Links that end on another
+ domain are listed as MOVED. Run it on GitHub with the manual "Check feed links" workflow. Hosts the sandbox
  proxy refuses are reported as UNVERIFIED (check those in Chrome), never as OK.
 Exit code 1 if any ERROR."""
 import argparse, json, os, re, sys, urllib.request, urllib.parse, concurrent.futures as cf
@@ -45,24 +46,35 @@ for i in sel:
             else: url(u, f'{s}: similar {p[0]}')
 unver = []
 if a.live:
+    def base(x):   # last two labels of the host, three for names such as co.uk
+        h = (urllib.parse.urlparse(x).hostname or '').split('.')
+        return '.'.join(h[-3:] if len(h) > 2 and h[-2] in ('co', 'com', 'org', 'gov', 'ac') else h[-2:])
+    moved = []
     def chk(u):
         for m in ('HEAD', 'GET'):
             try:
-                r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15); return u, 'ok', r.status
+                r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15)
+                if base(r.geturl()) != base(u): return u, 'moved', r.geturl()
+                return u, 'ok', r.status
             except urllib.error.HTTPError as e:
                 if e.code in (403, 405, 429) and m == 'HEAD': continue
                 return u, ('unverified' if e.code in (403, 429) else 'bad'), e.code
-            except Exception as e: return u, 'unverified', str(e)[:60]
+            except Exception as e:
+                # on GitHub there is no sandbox proxy, so a name that does not resolve or a bad certificate is a dead link
+                dead = os.environ.get('GITHUB_ACTIONS') and re.search(r'Name or service not known|No address associated|CERTIFICATE_VERIFY_FAILED', str(e))
+                return u, ('bad' if dead else 'unverified'), str(e)[:60]
         return u, 'unverified', 'blocked'
     with cf.ThreadPoolExecutor(8) as ex:
         for u, st, code in ex.map(chk, list(urls)):
             if st == 'bad': err.append(f'DEAD {code}: {u}  <- {urls[u][0]}')
             elif st == 'unverified': unver.append((u, urls[u][0], code))
+            elif st == 'moved': moved.append((u, urls[u][0], code))
 print(f'{len(sel)} deals, {len(urls)} unique links checked structurally' + (f', {len(unver)} not verifiable from sandbox' if a.live else ''))
 def old(m): return date_of.get(m.split(':')[0], '9999') < a.since
 hard = [e for e in err if not old(e)]; back = [e for e in err if old(e)]
 print(f'{len(back)} backlog issues on deals before {a.since} (WARN, not blocking)')
 for e in hard: print('ERROR', e)
 if '--backlog' in sys.argv: [print('WARN', e) for e in back]
+for u, w, c in (moved if a.live else []): print('MOVED to another domain (check it is the same company)', u, '->', c, '<-', w)
 for u, w, c in unver[:200]: print('UNVERIFIED', c, u, '<-', w)
 print('RESULT:', 'FAIL' if hard else 'PASS', f'({len(hard)} errors in window)'); sys.exit(1 if hard else 0)
