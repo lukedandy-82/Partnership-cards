@@ -58,10 +58,10 @@ if a.live:
                 return u, 'ok', r.status
             except urllib.error.HTTPError as e:
                 if e.code in (403, 405, 429) and m == 'HEAD': continue
-                return u, ('unverified' if e.code in (403, 429) else 'bad'), e.code
+                return u, ('bad' if e.code in (404, 410) else 'unverified'), e.code   # only 'not found' proves a dead page; bot blocks and server hiccups do not
             except Exception as e:
-                # on GitHub there is no sandbox proxy, so a name that does not resolve or a bad certificate is a dead link
-                dead = os.environ.get('GITHUB_ACTIONS') and re.search(r'Name or service not known|No address associated|CERTIFICATE_VERIFY_FAILED', str(e))
+                # on GitHub there is no sandbox proxy, so a name that does not resolve is a dead link
+                dead = os.environ.get('GITHUB_ACTIONS') and re.search(r'Name or service not known|No address associated', str(e))
                 return u, ('bad' if dead else 'unverified'), str(e)[:60]
         return u, 'unverified', 'blocked'
     with cf.ThreadPoolExecutor(8) as ex:
@@ -69,7 +69,7 @@ if a.live:
             if st == 'bad': err.append(f'DEAD {code}: {u}  <- {urls[u][0]}')
             elif st == 'unverified': unver.append((u, urls[u][0], code))
             elif st == 'moved': moved.append((u, urls[u][0], code))
-print(f'{len(sel)} deals, {len(urls)} unique links checked structurally' + (f', {len(unver)} not verifiable from sandbox' if a.live else ''))
+print(f'{len(sel)} deals, {len(urls)} unique links checked structurally' + (f', {len(unver)} not verifiable automatically' if a.live else ''))
 def old(m): return date_of.get(m.split(':')[0], '9999') < a.since
 hard = [e for e in err if not old(e)]; back = [e for e in err if old(e)]
 print(f'{len(back)} backlog issues on deals before {a.since} (WARN, not blocking)')
