@@ -6,6 +6,7 @@ spec.json (written by Claude each run, reviewed by Gianluca):
  {"intro":{"kicker":"","headline":"","sub":""},
   "narrative":[{"title":"","body":["line","line"],"basis":"cards"|"analysis"}],   # shown after intro
   "outro":{"headline":"","body":["line"],"cta":""}}
+intro may carry "art": an HTML graphic shown under the headline.
 Rules: euTech==True only for eustack; cards newest first; Build EUStack mark is the large brand on eustack
 slides, GcTechAllies only small; narrative slides marked basis "analysis" get a small "Our analysis" tag.
 Pages are 1200x1600. Deals with no card file are listed, never dropped silently.
@@ -47,7 +48,7 @@ padding:6px 20px;border-radius:30px;font-size:26px;margin-bottom:30px;align-self
 def page(body): return f'<html><head><meta charset=utf8><style>{CSS}</style></head><body>{body}</body></html>'
 def intro(s):
     big, small = brand()
-    return page(f'{big}{small}<div class=k>{s.get("kicker","")}</div><h1>{s.get("headline","")}</h1><div class="sub">{s.get("sub","")}</div><div class=bar></div><div class=stripe><i></i><i></i><i></i><i></i></div>')
+    return page(f'{big}{small}<div class=k>{s.get("kicker","")}</div><h1>{s.get("headline","")}</h1><div class="sub">{s.get("sub","")}</div><div class=bar></div>{s.get("art","")}<div class=stripe><i></i><i></i><i></i><i></i></div>')
 def narr(s):
     tag = '<div class=tag>Our analysis</div>' if s.get('basis') == 'analysis' else ''
     return page(f'{tag}<h2 style="margin-top:80px">{s["title"]}</h2>' + ''.join(f'<p>{x}</p>' for x in s['body']))
@@ -59,7 +60,7 @@ if spec.get('intro'): htmls.append(intro(spec['intro']))
 htmls += [narr(n) for n in spec.get('narrative', [])]
 cards, missing = [], []
 for i in sel:
-    m = os.path.join(R, 'card-uploads', i['announcedDate'][:7]); norm = lambda t: t.replace('-', '').replace('_', '').lower()
+    m = os.path.join(R, 'card-uploads', '*'); norm = lambda t: t.replace('-', '').replace('_', '').lower()
     f = [x for x in glob.glob(f'{m}/*.png') if norm(os.path.basename(x)[:-4]) == norm(i['slug'])]
     if f: cards.append(f[0]); print('+', i['announcedDate'], i['slug'])
     else: missing.append(i['slug'])

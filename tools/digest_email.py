@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Digest newsletter (MJML) built from the feed data plus a small spec of copy.
+usage: digest_email.py spec.json out.mjml
+spec: date, preheader, headline, intro[], featured{slug,heading,take}, deals[{slug,take}], also[slug],
+      new[[lead,line]], question
+Names, meta lines, links and card images come from partnerships-data.json. Nothing is sent."""
+import json, sys, os, html, urllib.parse as up
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = json.load(open(sys.argv[1]))
+D = {x['slug']: x for x in json.load(open(f'{R}/partnerships-data.json'))}
+NAVY, PANEL, TEAL, INK, SUB, LT = '#050d2a', '#0a1a4a', '#27a9bb', '#eaf4ff', '#b8d4ee', '#6fe0ee'
+BADGE = 'https://static.wixstatic.com/media/5f6b28_feef4ac729204b4da66f9ddc13171315~mv2.png'
+LOGO = 'https://static.wixstatic.com/media/5f6b28_91b4a5440c564893a22e3e9fea92b2e5~mv2.png'
+FEED = 'https://www.gctechallies.com/partnerships'
+e = lambda t: html.escape(t, quote=False)
+
+def txt(t, size=14, color=SUB, bold=False, pad='0 0 10px 0', extra=''):
+    w = ' font-weight="bold"' if bold else ''
+    return f'<mj-text font-size="{size}px" line-height="1.5" color="{color}"{w} padding="{pad}" {extra}>{t}</mj-text>'
+
+def sec(inner, bg=NAVY, pad='14px 16px'):
+    return f'<mj-section background-color="{bg}" padding="{pad}"><mj-column>{inner}</mj-column></mj-section>'
+
+def button(href, label):
+    return (f'<mj-button href="{href}" background-color="{TEAL}" color="{NAVY}" font-size="13px" font-weight="bold" '
+            f'border-radius="6px" inner-padding="10px 18px" align="left" padding="0">{label}</mj-button>')
+
+def shares(u):
+    q = up.quote(u, safe='')
+    return txt(f'Share this deal: <a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" style="color:{LT}">LinkedIn</a> · '
+               f'<a href="https://twitter.com/intent/tweet?url={q}" style="color:{LT}">X</a>', 12, '#6f8fb4', pad='10px 0 0 0')
+
+def badge(d):
+    if not d.get('euTech'):
+        return ''
+    return f'<mj-image src="{BADGE}" href="https://www.gctechallies.com/build-eustack" alt="Build EUStack" width="150px" align="left" padding="0 0 8px 0"></mj-image>'
+
+def block(slug, heading=None, take='', image=False):
+    d = D[slug]; u = d['shareUrl']
+    title = heading or d['title']
+    out = txt(e(f"{d['category']} · {d['region']} · {d['dealStage']}").upper(), 11, TEAL, True, '0 0 6px 0') + badge(d)
+    out += txt(f'<a href="{u}" style="color:{INK};text-decoration:none">{e(title)}</a>', 18, INK, True, '0 0 6px 0')
+    out += txt(e(take), pad='0 0 12px 0')
+    if image:
+        out += f'<mj-image src="{d["cardImageUrl"]}" href="{u}" alt="{html.escape(d["title"])}" padding="0 0 12px 0" border-radius="8px"></mj-image>'
+    out += button(u, 'Read the full card' if image else 'See the card →') + shares(u)
+    return sec(out, PANEL, '8px 16px')
+
+def label(t):
+    return sec(txt(t, 12, TEAL, True, '0', 'letter-spacing="2px"'), NAVY, '18px 16px 6px')
+
+total = len(D)
+body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest · {e(S['date'])}", 13, SUB, pad='4px 0 0 0'), NAVY, '26px 16px 10px'),
+        label('THIS EDITION'),
+        sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
+        label('FEATURED DEAL'), block(S['featured']['slug'], S['featured']['heading'], S['featured']['take'], True)]
+if S.get('new'):
+    body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
+body += [label('ALSO ON THE FEED')] + [block(x['slug'], take=x['take']) for x in S['deals']]
+if S.get('also'):
+    links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
+    body += [sec(txt(f'Also new: {links}'), NAVY)]
+eu = [d for s, d in D.items() if d.get('euTech') and s in [S['featured']['slug'], *[x['slug'] for x in S['deals']], *S.get('also', [])]]
+if eu:
+    rows = ''.join(txt(f'<a href="{d["shareUrl"]}" style="color:{LT}">{e(d["title"].split(" — ")[0])}</a>') for d in eu)
+    body += [sec(f'<mj-image src="{BADGE}" href="https://www.gctechallies.com/build-eustack" alt="Build EUStack" width="170px" align="left" padding="0 0 8px 0"></mj-image>'
+                 + txt('Build EUStack · EU tech deals', 16, INK, True) + txt('Every company in these deals is headquartered in the EU.') + rows, '#02061a', '20px 16px')]
+body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt('Reply to this email and tell me.'), NAVY, '4px 16px'),
+         sec(txt(f'All {total} deals live in one place. Filter by region, industry, stage or date.', 15, INK) + button(FEED, f'Explore all {total} deals'), NAVY, '18px 16px'),
+         sec(f'<mj-image src="{LOGO}" href="https://www.gctechallies.com" alt="GcTechAllies" width="220px" padding="0 0 8px 0"></mj-image>'
+             + txt(f'The global catalyst for tech alliances · <a href="{FEED}" style="color:{LT}">Subscribe</a> · '
+                   f'<a href="https://www.linkedin.com/company/gc-tech-allies/" style="color:{LT}">Follow on LinkedIn</a>', 12, '#6f8fb4', extra='align="center"'), NAVY, '26px 16px')]
+doc = (f'<mjml><mj-head><mj-preview>{e(S["preheader"])}</mj-preview><mj-attributes><mj-all font-family="Helvetica, Arial, sans-serif"></mj-all></mj-attributes></mj-head>'
+       f'<mj-body background-color="{NAVY}" width="600px">{"".join(body)}</mj-body></mjml>')
+open(sys.argv[2], 'w').write(doc)
+print('deals', 1 + len(S['deals']) + len(S.get('also', [])), 'eu', len(eu), 'bytes', len(doc))
