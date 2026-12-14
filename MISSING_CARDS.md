@@ -55,7 +55,6 @@
 ## Companies without an HQ country (no flag)
 
 - Projex
-- Leapmotor International
 - Investors
 - Widem Logistics
 - Joybuy
@@ -67,17 +66,16 @@
 - HOUTRIS
 - LBA Systems
 - Humanoid
+- ielo
 - Tieto Banktech
 - Projex
 - AETHER Infrastructures
 - iSelection
 - Perl
 - BPCE Solutions immobilières
-- ielo
 - Kresus Technologies
 - Natoma
 - Caliber Resource Partners
-- Leapmotor International
 - Investors
 - ECPC
 - Nexo Standards
