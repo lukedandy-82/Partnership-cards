@@ -88,6 +88,8 @@ def feedcard(slug, take=''):
         q = [x.strip() for x in l.split('|')]
         if len(q) >= 3:
             own = D.get(q[3]) if len(q) > 3 and q[3] else None
+            if not own:
+                continue  # email lists only similar deals that point to cards in our own feed
             sim.append(f'<a href="{own["shareUrl"] if own else q[2]}" style="color:#2750d8"><b>{e(q[0])}</b></a>: {e(q[1])}')
     html_ += sect('Revenue Implications', sp('revenueImplications')) \
         + sect('Who Can Replicate This Model', sp('whoCanReplicate')) + (sect('Similar Deals', sim) if sim else '')
