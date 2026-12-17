@@ -23,11 +23,16 @@ def txt(t, size=14, color=SUB, bold=False, pad='0 0 10px 0', extra=''):
     w = ' font-weight="bold"' if bold else ''
     return f'<mj-text font-size="{size}px" line-height="1.5" color="{color}"{w} padding="{pad}" {extra}>{t}</mj-text>'
 
-def sec(inner, bg=NAVY, pad='14px 16px'):
-    return f'<mj-section background-color="{bg}" padding="{pad}"><mj-column>{inner}</mj-column></mj-section>'
+def sec(inner, bg=NAVY, pad='14px 16px', border=''):
+    b = f' border-left="{border}"' if border else ''
+    return f'<mj-section background-color="{bg}" padding="{pad}"{b}><mj-column>{inner}</mj-column></mj-section>'
 
 def button(href, label):
     return (f'<mj-button href="{href}" background-color="{TEAL}" color="{NAVY}" font-size="13px" font-weight="bold" '
+            f'border-radius="6px" inner-padding="10px 18px" align="left" padding="0">{label}</mj-button>')
+
+def eubtn(href, label):
+    return (f'<mj-button href="{href}" background-color="#142250" color="#ffffff" font-size="13px" font-weight="bold" '
             f'border-radius="6px" inner-padding="10px 18px" align="left" padding="0">{label}</mj-button>')
 
 def shares(u):
@@ -113,9 +118,9 @@ if S.get('also'):
     links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
     body += [sec(txt(f'Also new: {links}'), NAVY)]
 body += [sec(f'<mj-image src="{BADGE}" href="{tag(EUS, "block-badge")}" alt="Build EUStack" width="120px" align="left" padding="0 0 8px 0"></mj-image>'
-             + txt('Build EUStack', 18, '#27a9bb', True)
-             + txt('Deals marked with the badge are built entirely by EU-headquartered companies. Build EUStack is also a network: a collaborative community that unites European tech companies, startups and professionals to drive innovation, advocate for smart regulation and strengthen Europe\'s global tech competitiveness.', pad='0 0 14px 0')
-             + button(tag(EUS, 'manifesto'), 'Read the manifesto') + '<mj-spacer height="10px"></mj-spacer>' + button(tag(EUS, 'join'), 'Join the Founding Circle'), '#142250', '22px 16px')]
+             + txt('Build EUStack', 18, '#142250', True)
+             + txt('Deals marked with the badge are built entirely by EU-headquartered companies. Build EUStack is also a network: a collaborative community that unites European tech companies, startups and professionals to drive innovation, advocate for smart regulation and strengthen Europe\'s global tech competitiveness.', 15, '#142250', pad='0 0 14px 0')
+             + eubtn(tag(EUS, 'manifesto'), 'Read the manifesto') + '<mj-spacer height="10px"></mj-spacer>' + eubtn(tag(EUS, 'join'), 'Join the Founding Circle'), '#ffffff', '22px 16px', border='4px solid #27a9bb')]
 body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt('Reply to this email and tell me.'), NAVY, '4px 16px'),
          sec(txt(f'All {total} deals live in one place. Filter by region, industry, stage or date.', 15, INK) + button(FEED, f'Explore all {total} deals'), NAVY, '18px 16px'),
          sec(f'<mj-image src="{LOGO}" href="https://www.gctechallies.com" alt="GcTechAllies" width="220px" padding="0 0 8px 0"></mj-image>'
