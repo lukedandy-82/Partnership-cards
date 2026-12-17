@@ -41,7 +41,6 @@
 
 ## Deals without similarDeals (recent 90 days)
 
-- 2026-12-02 | N26, Mastercard
 - 2026-10-30 | EIB, Deutsche Bank
 - 2026-10-29 | Rivian, Volkswagen Group
 - 2026-10-26 | Volkswagen Group, NXP Semiconductors
