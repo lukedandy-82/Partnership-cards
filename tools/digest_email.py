@@ -107,7 +107,7 @@ body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest Â
         sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
         label('FEATURED DEAL'), sec('<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text>', PANEL, '12px 16px')]
 if S.get('new'):
-    body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
+    body += [label('NEW FEATURE'), sec(''.join(txt(f'<b style="color:#142250">{e(a)}</b> {e(b)}', 15, '#142250') for a, b in S['new']), '#ffffff', '16px 16px', border='4px solid #27a9bb')]
 GAP = f'<mj-section background-color="{NAVY}" padding="0"><mj-column><mj-spacer height="22px"></mj-spacer><mj-divider border-color="#27a9bb" border-width="1px" padding="0 16px"></mj-divider><mj-spacer height="22px"></mj-spacer></mj-column></mj-section>'
 deal_blocks = [(sec('<mj-text padding="0">' + feedcard(x['slug']) + '</mj-text>', PANEL, '8px 16px') if x.get('full')
                 else block(x['slug'], take=x['take'], image=x.get('image', False))) for x in S['deals']]
