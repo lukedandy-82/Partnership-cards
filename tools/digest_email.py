@@ -69,7 +69,7 @@ def feedcard(slug, take=''):
     d = D[slug]; u = d['shareUrl']
     chips = ''.join(f'<span style="display:inline-block;border:1px solid #d5dbe6;background:#f4f6fa;border-radius:8px;padding:5px 10px;margin:0 6px 6px 0;font-size:13px;color:#222">{flag(CD.get(c.strip(), {}).get("iso"))} {e(c.strip())}</span>' for c in d['companies'].split(','))
     eu = ('<span style="display:inline-block;background:#dbe5fb;color:#2b4a9a;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:bold;float:right">EU</span>' if d.get('euTech') else '')
-    bd = (f'<img src="{BADGE}" alt="Build EUStack" width="140" style="vertical-align:middle;margin-left:8px">' if d.get('euTech') else '')
+    bd = (f'<img src="{BADGE}" alt="Build EUStack" width="92" style="vertical-align:middle;margin-left:8px">' if d.get('euTech') else '')
     meta = (f'<span style="background:#ece3fb;color:#5b3aa8;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:bold">{e(d["category"])}</span>{bd}'
             f'<span style="float:right;color:#555;font-size:13px">{d["announcedDate"]}</span>')
     html_ = (f'<div style="background:#ffffff;border-radius:10px;padding:18px;font-family:Helvetica,Arial,sans-serif;color:#111">{eu}'

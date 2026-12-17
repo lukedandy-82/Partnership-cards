@@ -18,4 +18,4 @@ Check impacted names against the deal companies' own partners and suppliers befo
 End each entry's description with the month the deal was announced, e.g. "Card agreement covering 13 banks (May 2023)".
 Our own cards use the feed's announcement date. External deals use the date on the linked source; if no date can be verified, pick another source or another deal.
 
-Exception (17 Dec 2026, Gianluca): N26 x Mastercard has no Similar Deals section, because the past comparable deals were too far apart in time. Leave it empty; do not refill it.
+N26 x Mastercard (17 Dec 2026, Gianluca): Similar Deals must never be empty; use recent deals only (Eurobank x Mastercard Jul 2026, Enfuce x Mastercard Apr 2026).
