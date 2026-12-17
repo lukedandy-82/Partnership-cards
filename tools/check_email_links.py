@@ -16,7 +16,10 @@ for u in deal:
     ok2 = len(li) == len(xx) <= 1   # short 'Also new' links carry no share links
     bad += not ok2
     print('OK ' if ok and ok2 else 'BAD', s, 'shareUrl', ok, 'share links', ok2)
+sources = {x['sourceUrl'] for x in data.values()}
 for u in urls:
+    if u in sources:
+        continue   # a deal's own source link
     if u.startswith('https://static.wixstatic.com/') or u.startswith('https://www.gctechallies.com') or u.startswith('https://www.linkedin.com/company/') or u.startswith('mailto:') or u.startswith('https://www.linkedin.com/sharing') or u.startswith('https://twitter.com/intent'):
         continue
     print('UNEXPECTED', u); bad += 1

@@ -46,6 +46,27 @@ def block(slug, heading=None, take='', image=False):
     out += button(u, 'Read the full card' if image else 'See the card →') + shares(u)
     return sec(out, PANEL, '8px 16px')
 
+CD = json.load(open(f'{R}/company-directory.json'))
+def flag(iso):
+    return ''.join(chr(0x1F1E6 + ord(c) - 97) for c in iso) if iso and len(iso) == 2 and iso != 'eu' else ('\U0001F1EA\U0001F1FA' if iso == 'eu' else '')
+
+def feedcard(slug, take=''):
+    """Static copy of the feed card (chips with flags, summary, badge row, buttons)."""
+    d = D[slug]; u = d['shareUrl']
+    chips = ''.join(f'<span style="display:inline-block;border:1px solid #d5dbe6;background:#f4f6fa;border-radius:8px;padding:5px 10px;margin:0 6px 6px 0;font-size:13px;color:#222">{flag(CD.get(c.strip(), {}).get("iso"))} {e(c.strip())}</span>' for c in d['companies'].split(','))
+    eu = ('<span style="display:inline-block;background:#dbe5fb;color:#2b4a9a;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:bold;float:right">EU</span>' if d.get('euTech') else '')
+    bd = (f'<img src="{BADGE}" alt="Build EUStack" width="140" style="vertical-align:middle;margin-left:8px">' if d.get('euTech') else '')
+    meta = (f'<span style="background:#ece3fb;color:#5b3aa8;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:bold">{e(d["category"])}</span>{bd}'
+            f'<span style="float:right;color:#555;font-size:13px">{d["announcedDate"]}</span>')
+    html_ = (f'<div style="background:#ffffff;border-radius:10px;padding:18px;font-family:Helvetica,Arial,sans-serif;color:#111">{eu}'
+             f'<div style="font-size:19px;font-weight:bold;line-height:1.3;margin-bottom:12px"><a href="{u}" style="color:#111;text-decoration:none">{e(d["title"])}</a></div>'
+             f'<div>{chips}</div><div style="font-size:14px;line-height:1.6;color:#333;margin:8px 0 14px">{e(d["summary"])}</div>'
+             f'<div style="overflow:hidden;margin-bottom:6px">{meta}</div>'
+             f'<div style="font-size:12px;color:#666;margin-bottom:6px">{e(d["region"])} · <b>{e(d["dealStage"]).upper()}</b></div>'
+             f'<div style="margin-top:12px"><a href="{u}" style="display:inline-block;background:#6a35d0;color:#fff;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:14px;text-decoration:none">View card ↗</a>'
+             f' &nbsp;<a href="{d["sourceUrl"]}" style="color:#2750d8;font-size:14px">↗ {e(d["sourceName"])}</a></div></div>')
+    return html_
+
 def label(t):
     return sec(txt(t, 12, TEAL, True, '0', 'letter-spacing="2px"'), NAVY, '18px 16px 6px')
 
@@ -53,7 +74,7 @@ total = len(D)
 body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest · {e(S['date'])}", 13, SUB, pad='4px 0 0 0'), NAVY, '26px 16px 10px'),
         label('THIS EDITION'),
         sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
-        label('FEATURED DEAL'), block(S['featured']['slug'], S['featured']['heading'], S['featured']['take'], True)]
+        label('FEATURED DEAL'), sec(txt(e(S['featured']['take']), 15, INK, pad='0 0 12px 0') + '<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text><mj-spacer height="12px"></mj-spacer>' + button(D[S['featured']['slug']]['shareUrl'], 'Read the full card') + shares(D[S['featured']['slug']]['shareUrl']), PANEL, '12px 16px')]
 if S.get('new'):
     body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
 body += [label('MORE HEAVYWEIGHTS' if any(x.get('image') for x in S['deals']) else 'ALSO ON THE FEED')] + [block(x['slug'], take=x['take'], image=x.get('image', False)) for x in S['deals']]
