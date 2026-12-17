@@ -45,6 +45,8 @@ def block(slug, heading=None, take='', image=False):
     out = txt(e(f"{d['category']} · {d['region']} · {d['dealStage']}").upper(), 11, TEAL, True, '0 0 6px 0') + badge(d)
     out += txt(f'<a href="{u}" style="color:{INK};text-decoration:none">{e(title)}</a>', 18, INK, True, '0 0 6px 0')
     out += txt(e(take), pad='0 0 12px 0')
+    if image:
+        out += f'<mj-image src="{d["cardImageUrl"]}" alt="" padding="0 0 12px 0" border-radius="8px"></mj-image>'
     out += button(u, 'Read the full card' if image else 'See the card →') + shares(u)
     return sec(out, PANEL, '8px 16px')
 
