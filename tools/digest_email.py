@@ -93,7 +93,7 @@ body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest �
         sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
         label('FEATURED DEAL'), sec('<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text>', PANEL, '12px 16px')]
 if S.get('new'):
-    body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
+    body += [label('NEW ON THE FEED · WHAT WE IMPROVED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
 body += [label('MORE HEAVYWEIGHTS' if any(x.get('image') for x in S['deals']) else 'ALSO ON THE FEED')] + [block(x['slug'], take=x['take'], image=x.get('image', False)) for x in S['deals']]
 if S.get('also'):
     links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
