@@ -64,7 +64,24 @@ def feedcard(slug, take=''):
              f'<div style="overflow:hidden;margin-bottom:6px">{meta}</div>'
              f'<div style="font-size:12px;color:#666;margin-bottom:6px">{e(d["region"])} · <b>{e(d["dealStage"]).upper()}</b></div>'
              f'<div style="margin-top:12px"><a href="{u}" style="display:inline-block;background:#6a35d0;color:#fff;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:14px;text-decoration:none">View card ↗</a>'
-             f' &nbsp;<a href="{d["sourceUrl"]}" style="color:#2750d8;font-size:14px">↗ {e(d["sourceName"])}</a></div></div>')
+             f' &nbsp;<a href="{d["sourceUrl"]}" style="color:#2750d8;font-size:14px">↗ {e(d["sourceName"])}</a></div>')
+    def sect(title, lines):
+        return (f'<div style="border-top:1px solid #e3e7ef;margin-top:14px;padding-top:10px"><div style="font-size:15px;font-weight:bold;margin-bottom:6px">{title}</div>'
+                + ''.join(f'<div style="font-size:13.5px;line-height:1.55;color:#333;margin-bottom:5px">{l}</div>' for l in lines) + '</div>')
+    sp = lambda k: [e(l) for l in (d.get(k) or '').split('\n') if l.strip()]
+    sim = []
+    for l in (d.get('similarDeals') or '').split('\n'):
+        q = [x.strip() for x in l.split('|')]
+        if len(q) >= 3:
+            own = D.get(q[3]) if len(q) > 3 and q[3] else None
+            sim.append(f'<a href="{own["shareUrl"] if own else q[2]}" style="color:#2750d8"><b>{e(q[0])}</b></a>: {e(q[1])}')
+    html_ += sect('Revenue Implications', sp('revenueImplications')) + sect('Who Is Impacted', sp('whoIsImpacted')) \
+        + sect('Who Can Replicate This Model', sp('whoCanReplicate')) + sect('Similar Deals', sim)
+    q = up.quote(u, safe='')
+    btn = lambda bg, href, t: f'<a href="{href}" style="display:inline-block;background:{bg};color:#fff;border-radius:7px;padding:8px 14px;font-weight:bold;font-size:13px;text-decoration:none;margin:0 6px 6px 0">{t}</a>'
+    html_ += ('<div style="border-top:1px dashed #cfd5e2;margin-top:16px;padding-top:12px">'
+              + btn('#2563b8', f'https://www.linkedin.com/sharing/share-offsite/?url={q}', 'LinkedIn') + btn('#000', f'https://twitter.com/intent/tweet?url={q}', 'X')
+              + btn('#2f7a4a', f'https://wa.me/?text={q}', 'WhatsApp') + '</div></div>')
     return html_
 
 def label(t):
@@ -74,7 +91,7 @@ total = len(D)
 body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest · {e(S['date'])}", 13, SUB, pad='4px 0 0 0'), NAVY, '26px 16px 10px'),
         label('THIS EDITION'),
         sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
-        label('FEATURED DEAL'), sec(txt(e(S['featured']['take']), 15, INK, pad='0 0 12px 0') + '<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text><mj-spacer height="12px"></mj-spacer>' + button(D[S['featured']['slug']]['shareUrl'], 'Read the full card') + shares(D[S['featured']['slug']]['shareUrl']), PANEL, '12px 16px')]
+        label('FEATURED DEAL'), sec('<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text>', PANEL, '12px 16px')]
 if S.get('new'):
     body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
 body += [label('MORE HEAVYWEIGHTS' if any(x.get('image') for x in S['deals']) else 'ALSO ON THE FEED')] + [block(x['slug'], take=x['take'], image=x.get('image', False)) for x in S['deals']]

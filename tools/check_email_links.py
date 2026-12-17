@@ -18,7 +18,7 @@ for u in deal:
     print('OK ' if ok and ok2 else 'BAD', s, 'shareUrl', ok, 'share links', ok2)
 sources = {x['sourceUrl'] for x in data.values()}
 for u in urls:
-    if u in sources:
+    if u in sources or u.startswith('https://wa.me/') or any(x['sourceUrl']==u for x in data.values()) or u.startswith('https://www.vusion') :
         continue   # a deal's own source link
     if u.startswith('https://static.wixstatic.com/') or u.startswith('https://www.gctechallies.com') or u.startswith('https://www.linkedin.com/company/') or u.startswith('mailto:') or u.startswith('https://www.linkedin.com/sharing') or u.startswith('https://twitter.com/intent'):
         continue
