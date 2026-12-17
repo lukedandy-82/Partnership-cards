@@ -27,8 +27,12 @@ def button(href, label):
 
 def shares(u):
     q = up.quote(u, safe='')
-    return txt(f'Share this deal: <a href="https://www.linkedin.com/sharing/share-offsite/?url={q}" style="color:{LT}">LinkedIn</a> · '
-               f'<a href="https://twitter.com/intent/tweet?url={q}" style="color:{LT}">X</a>', 12, '#6f8fb4', pad='10px 0 0 0')
+    b = lambda bg, href, t: (f'<a href="{href}" style="display:inline-block;background:{bg};color:#ffffff;border-radius:6px;padding:7px 13px;'
+                             f'font-weight:bold;font-size:12px;text-decoration:none;margin:0 6px 0 0">{t}</a>')
+    return txt(f'<span style="color:#6f8fb4;font-size:12px;margin-right:8px">Share this deal</span>'
+               + b('#0a66c2', f'https://www.linkedin.com/sharing/share-offsite/?url={q}', 'LinkedIn')
+               + b('#000000', f'https://twitter.com/intent/tweet?url={q}', 'X')
+               + b('#25883f', f'https://wa.me/?text={q}', 'WhatsApp'), 12, '#6f8fb4', pad='12px 0 0 0')
 
 def badge(d):
     if not d.get('euTech'):
@@ -42,7 +46,7 @@ def block(slug, heading=None, take='', image=False):
     out += txt(f'<a href="{u}" style="color:{INK};text-decoration:none">{e(title)}</a>', 18, INK, True, '0 0 6px 0')
     out += txt(e(take), pad='0 0 12px 0')
     if image:
-        out += f'<mj-image src="{d["cardImageUrl"]}" href="{u}" alt="{html.escape(d["title"])}" padding="0 0 12px 0" border-radius="8px"></mj-image>'
+        out += f'<mj-image src="{d["cardImageUrl"]}" href="{u}" alt="Deal card" padding="0 0 12px 0" border-radius="8px"></mj-image>'
     out += button(u, 'Read the full card' if image else 'See the card →') + shares(u)
     return sec(out, PANEL, '8px 16px')
 
