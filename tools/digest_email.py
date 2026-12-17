@@ -42,7 +42,7 @@ def shares(u):
 def badge(d):
     if not d.get('euTech'):
         return ''
-    return f'<mj-image src="{BADGE}" href="{tag(EUS, 'badge')}" alt="Build EUStack" width="150px" align="left" padding="0 0 8px 0"></mj-image>'
+    return f'<mj-image src="{BADGE}" href="{tag(EUS, 'badge')}" alt="Build EUStack" width="105px" align="left" padding="0 0 8px 0"></mj-image>'
 
 def block(slug, heading=None, take='', image=False):
     d = D[slug]; u = d['shareUrl']
@@ -112,12 +112,10 @@ for i, blk in enumerate(deal_blocks):
 if S.get('also'):
     links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
     body += [sec(txt(f'Also new: {links}'), NAVY)]
-body += [sec(f'<mj-image src="{BADGE}" href="{tag(EUS, "block-badge")}" alt="Build EUStack" width="170px" align="left" padding="0 0 8px 0"></mj-image>'
-             + txt('Build EUStack', 18, INK, True)
-             + txt('Deals marked with the badge are built entirely by EU-headquartered companies. Build EUStack is also a network: a collaborative community that unites European tech companies, startups and professionals to drive innovation, advocate for smart regulation and strengthen Europe\'s global tech competitiveness.')
-             + txt('<b style="color:#eaf4ff">The principles:</b> Europe\'s digital autonomy, sustainability and inclusive growth, with transparency as the way of working.')
-             + txt('<b style="color:#eaf4ff">The Founding Circle:</b> the first members join an invite-only Slack community with sector channels, events and partnership opportunities. It is free for early adopters, and you apply with a short form.', pad='0 0 14px 0')
-             + button(tag(EUS, 'manifesto'), 'Read the manifesto') + '<mj-spacer height="10px"></mj-spacer>' + button(tag(EUS, 'join'), 'Join the Founding Circle'), '#02061a', '22px 16px')]
+body += [sec(f'<mj-image src="{BADGE}" href="{tag(EUS, "block-badge")}" alt="Build EUStack" width="120px" align="left" padding="0 0 8px 0"></mj-image>'
+             + txt('Build EUStack', 18, '#27a9bb', True)
+             + txt('Deals marked with the badge are built entirely by EU-headquartered companies. Build EUStack is also a network: a collaborative community that unites European tech companies, startups and professionals to drive innovation, advocate for smart regulation and strengthen Europe\'s global tech competitiveness.', pad='0 0 14px 0')
+             + button(tag(EUS, 'manifesto'), 'Read the manifesto') + '<mj-spacer height="10px"></mj-spacer>' + button(tag(EUS, 'join'), 'Join the Founding Circle'), '#142250', '22px 16px')]
 body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt('Reply to this email and tell me.'), NAVY, '4px 16px'),
          sec(txt(f'All {total} deals live in one place. Filter by region, industry, stage or date.', 15, INK) + button(FEED, f'Explore all {total} deals'), NAVY, '18px 16px'),
          sec(f'<mj-image src="{LOGO}" href="https://www.gctechallies.com" alt="GcTechAllies" width="220px" padding="0 0 8px 0"></mj-image>'
