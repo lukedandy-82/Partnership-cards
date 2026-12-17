@@ -104,7 +104,7 @@ def label(t):
     return sec(txt(t, 12, TEAL, True, '0', 'letter-spacing="2px"'), NAVY, '18px 16px 6px')
 
 total = len(D)
-body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest · {e(S['date'])}", 13, SUB, pad='4px 0 0 0'), NAVY, '26px 16px 10px'),
+body = [sec(f'<mj-image src="{LOGO}" href="https://www.gctechallies.com" alt="GcTechAllies" width="220px" align="left" padding="0"></mj-image>' + txt(f"Partnership Digest · {e(S['date'])}", 13, SUB, pad='4px 0 0 0'), NAVY, '26px 16px 10px'),
         label('THIS EDITION'),
         sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
         label('FEATURED DEAL'), sec('<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text>', PANEL, '12px 16px')]
