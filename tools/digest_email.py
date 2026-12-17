@@ -107,7 +107,7 @@ body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest �
         sec(txt(e(S['headline']), 24, INK, True) + txt('Hi {{first_name}},', 15, INK) + ''.join(txt(e(p), 15) for p in S['intro']), NAVY, '4px 16px'),
         label('FEATURED DEAL'), sec('<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text>', PANEL, '12px 16px')]
 if S.get('new'):
-    body += [label('NEW FEATURE'), sec(''.join(txt(f'<b style="color:#142250">{e(a)}</b> {e(b)}', 15, '#142250') for a, b in S['new']), '#ffffff', '16px 16px', border='4px solid #27a9bb')]
+    body += [label('NEW FEATURE'), sec(''.join(txt(f'<b style="color:#142250">{e(a)}</b> {e(b)}', 15, '#142250') for a, b in S['new']), '#27a9bb', '16px 16px', border='4px solid #eaf4ff')]
 GAP = f'<mj-section background-color="{NAVY}" padding="0"><mj-column><mj-spacer height="22px"></mj-spacer><mj-divider border-color="#27a9bb" border-width="1px" padding="0 16px"></mj-divider><mj-spacer height="22px"></mj-spacer></mj-column></mj-section>'
 deal_blocks = [(sec('<mj-text padding="0">' + feedcard(x['slug']) + '</mj-text>', PANEL, '8px 16px') if x.get('full')
                 else block(x['slug'], take=x['take'], image=x.get('image', False))) for x in S['deals']]
@@ -121,7 +121,22 @@ body += [sec(f'<mj-image src="{BADGE}" href="{tag(EUS, "block-badge")}" alt="Bui
              + txt('Build EUStack', 18, '#142250', True)
              + txt('Deals marked with the badge are built entirely by EU-headquartered companies. Build EUStack is also a network: a collaborative community that unites European tech companies, startups and professionals to drive innovation, advocate for smart regulation and strengthen Europe\'s global tech competitiveness.', 15, '#142250', pad='0 0 14px 0')
              + eubtn(tag(EUS, 'manifesto'), 'Read the manifesto') + '<mj-spacer height="10px"></mj-spacer>' + eubtn(tag(EUS, 'join'), 'Join the Founding Circle'), '#ffffff', '22px 16px', border='4px solid #27a9bb')]
-body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt('Reply to this email and tell me.'), NAVY, '4px 16px'),
+body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt('Reply to this email and tell us.'), NAVY, '4px 16px')]
+MAIL = 'gianluca@gctechallies.com'
+def mailto(subj, body=''):
+    return 'mailto:' + (MAIL if subj else '') + '?subject=' + up.quote(subj or S['headline']) + ('&body=' + up.quote(body) if body else '')
+def cta(title, line, href, label_):
+    return sec(txt(title, 15, INK, True, '0 0 2px 0') + txt(line, 13, SUB, pad='0 0 8px 0') + button(href, label_), NAVY, '8px 16px')
+def vote(slot, label_):
+    return f'<a href="{tag(FEED, slot)}" style="display:inline-block;border:1px solid #27a9bb;color:#eaf4ff;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:bold;text-decoration:none;margin:0 6px 6px 0">{label_}</a>'
+fwd = ('mailto:?subject=' + up.quote('Partnership Digest from GcTechAllies') + '&body=' + up.quote('Worth a look, the latest tech partnerships in one place: ' + tag(FEED, 'forward')))
+body += [label('WHAT NEXT'),
+         cta('Forward this digest', 'Know someone who works on partnerships? Pass it on.', fwd, 'Forward to a colleague'),
+         cta('Request an introduction', 'Want to meet one of the companies behind these deals? Tell us which and why.', mailto('Introduction request'), 'Request an introduction'),
+         cta('Suggest a deal', 'Spotted a partnership we missed? Send it over and we will look at it for the next edition.', mailto('Deal suggestion'), 'Suggest a deal'),
+         cta('Talk partnership strategy', 'A 15-minute call to see where an alliance could open your next market.', mailto('15-minute partnership strategy call'), 'Talk partnership strategy'),
+         sec(txt('Pick the theme for the next edition', 15, INK, True, '0 0 6px 0') + txt(vote('vote-energy', 'More energy deals') + vote('vote-ai', 'More AI deals') + vote('vote-fintech', 'More fintech deals'), 13, SUB, pad='0'), NAVY, '8px 16px')]
+body += [
          sec(txt(f'All {total} deals live in one place. Filter by region, industry, stage or date.', 15, INK) + button(FEED, f'Explore all {total} deals'), NAVY, '18px 16px'),
          sec(f'<mj-image src="{LOGO}" href="https://www.gctechallies.com" alt="GcTechAllies" width="220px" padding="0 0 8px 0"></mj-image>'
              + txt(f'The global catalyst for tech alliances · <a href="{FEED}" style="color:{LT}">Subscribe</a> · '
