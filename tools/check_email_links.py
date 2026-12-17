@@ -16,7 +16,7 @@ for u in deal:
     ok2 = len(li) == len(xx) <= 1   # short 'Also new' links carry no share links
     bad += not ok2
     print('OK ' if ok and ok2 else 'BAD', s, 'shareUrl', ok, 'share links', ok2)
-sources = {x['sourceUrl'] for x in data.values()}
+sources = {x['sourceUrl'] for x in data.values()} | {l.split('|')[2].strip() for x in data.values() for l in (x.get('similarDeals') or '').splitlines() if l.count('|') >= 2}
 for u in urls:
     if u in sources or u.startswith('https://wa.me/') or any(x['sourceUrl']==u for x in data.values()) or u.startswith('https://www.vusion') :
         continue   # a deal's own source link
