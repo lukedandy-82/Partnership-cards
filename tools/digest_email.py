@@ -96,7 +96,12 @@ body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest �
         label('FEATURED DEAL'), sec('<mj-text padding="0">' + feedcard(S['featured']['slug']) + '</mj-text>', PANEL, '12px 16px')]
 if S.get('new'):
     body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
-body += [label('MORE HEAVYWEIGHTS' if any(x.get('image') for x in S['deals']) else 'ALSO ON THE FEED')] + [(sec('<mj-text padding="0">' + feedcard(x['slug']) + '</mj-text>', PANEL, '8px 16px') if x.get('full') else block(x['slug'], take=x['take'], image=x.get('image', False))) for x in S['deals']]
+GAP = f'<mj-section background-color="{NAVY}" padding="0"><mj-column><mj-spacer height="22px"></mj-spacer><mj-divider border-color="#27a9bb" border-width="1px" padding="0 16px"></mj-divider><mj-spacer height="22px"></mj-spacer></mj-column></mj-section>'
+deal_blocks = [(sec('<mj-text padding="0">' + feedcard(x['slug']) + '</mj-text>', PANEL, '8px 16px') if x.get('full')
+                else block(x['slug'], take=x['take'], image=x.get('image', False))) for x in S['deals']]
+body += [label('MORE HEAVYWEIGHTS' if any(x.get('image') for x in S['deals']) else 'ALSO ON THE FEED')]
+for i, blk in enumerate(deal_blocks):
+    body += [blk, GAP] if i < len(deal_blocks) - 1 else [blk]
 if S.get('also'):
     links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
     body += [sec(txt(f'Also new: {links}'), NAVY)]
