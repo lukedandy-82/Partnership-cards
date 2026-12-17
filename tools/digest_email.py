@@ -90,7 +90,7 @@ def feedcard(slug, take=''):
             own = D.get(q[3]) if len(q) > 3 and q[3] else None
             sim.append(f'<a href="{own["shareUrl"] if own else q[2]}" style="color:#2750d8"><b>{e(q[0])}</b></a>: {e(q[1])}')
     html_ += sect('Revenue Implications', sp('revenueImplications')) \
-        + sect('Who Can Replicate This Model', sp('whoCanReplicate')) + sect('Similar Deals', sim)
+        + sect('Who Can Replicate This Model', sp('whoCanReplicate')) + (sect('Similar Deals', sim) if sim else '')
     q = up.quote(u, safe='')
     btn = lambda bg, href, t: f'<a href="{href}" style="display:inline-block;background:{bg};color:#fff;border-radius:7px;padding:8px 14px;font-weight:bold;font-size:13px;text-decoration:none;margin:0 6px 6px 0">{t}</a>'
     html_ += ('<div style="border-top:1px dashed #cfd5e2;margin-top:16px;padding-top:12px">'
@@ -134,7 +134,7 @@ body += [label('WHAT NEXT'),
          cta('Forward this digest', 'Know someone who works on partnerships? Pass it on.', fwd, 'Forward to a colleague'),
          cta('Request an introduction', 'Want to meet one of the companies behind these deals? Tell us which and why.', mailto('Introduction request'), 'Request an introduction'),
          cta('Suggest a deal', 'Spotted a partnership we missed? Send it over and we will look at it for the next edition.', mailto('Deal suggestion'), 'Suggest a deal'),
-         cta('Talk partnership strategy', 'A 15-minute call to see where an alliance could open your next market.', mailto('15-minute partnership strategy call'), 'Talk partnership strategy'),
+         cta('Talk partnership strategy', 'A free intro meeting to see where an alliance could open your next market.', tag('https://www.gctechallies.com/booking-calendar/free-advisory-intro-meeting', 'book-call'), 'Talk partnership strategy'),
          sec(txt('Pick the theme for the next edition', 15, INK, True, '0 0 6px 0') + txt(vote('vote-energy', 'More energy deals') + vote('vote-ai', 'More AI deals') + vote('vote-fintech', 'More fintech deals'), 13, SUB, pad='0'), NAVY, '8px 16px')]
 body += [
          sec(txt(f'All {total} deals live in one place. Filter by region, industry, stage or date.', 15, INK) + button(FEED, f'Explore all {total} deals'), NAVY, '18px 16px'),
