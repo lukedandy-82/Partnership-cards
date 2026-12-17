@@ -56,7 +56,7 @@ body = [sec(txt('GcTechAllies', 26, INK, True, '0') + txt(f"Partnership Digest �
         label('FEATURED DEAL'), block(S['featured']['slug'], S['featured']['heading'], S['featured']['take'], True)]
 if S.get('new'):
     body += [label('NEW ON THE FEED'), sec(''.join(txt(f'<b style="color:{INK}">{e(a)}</b> {e(b)}') for a, b in S['new']), PANEL, '12px 16px')]
-body += [label('ALSO ON THE FEED')] + [block(x['slug'], take=x['take']) for x in S['deals']]
+body += [label('MORE HEAVYWEIGHTS' if any(x.get('image') for x in S['deals']) else 'ALSO ON THE FEED')] + [block(x['slug'], take=x['take'], image=x.get('image', False)) for x in S['deals']]
 if S.get('also'):
     links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
     body += [sec(txt(f'Also new: {links}'), NAVY)]
