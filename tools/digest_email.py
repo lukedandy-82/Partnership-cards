@@ -13,6 +13,11 @@ BADGE = 'https://static.wixstatic.com/media/5f6b28_feef4ac729204b4da66f9ddc13171
 LOGO = 'https://static.wixstatic.com/media/5f6b28_91b4a5440c564893a22e3e9fea92b2e5~mv2.png'
 FEED = 'https://www.gctechallies.com/partnerships'
 e = lambda t: html.escape(t, quote=False)
+CAMPAIGN = S.get('campaign', 'digest')
+def tag(u, slot):
+    """Add UTM tags so Microsoft Clarity / Wix Analytics can tell which email link brought a visitor."""
+    return f'{u}?utm_source=newsletter&utm_medium=email&utm_campaign={CAMPAIGN}&utm_content={slot}'
+EUS = 'https://www.gctechallies.com/build-eustack'
 
 def txt(t, size=14, color=SUB, bold=False, pad='0 0 10px 0', extra=''):
     w = ' font-weight="bold"' if bold else ''
@@ -37,17 +42,17 @@ def shares(u):
 def badge(d):
     if not d.get('euTech'):
         return ''
-    return f'<mj-image src="{BADGE}" href="https://www.gctechallies.com/build-eustack" alt="Build EUStack" width="150px" align="left" padding="0 0 8px 0"></mj-image>'
+    return f'<mj-image src="{BADGE}" href="{tag(EUS, 'badge')}" alt="Build EUStack" width="150px" align="left" padding="0 0 8px 0"></mj-image>'
 
 def block(slug, heading=None, take='', image=False):
     d = D[slug]; u = d['shareUrl']
     title = heading or d['title']
     out = txt(e(f"{d['category']} · {d['region']} · {d['dealStage']}").upper(), 11, TEAL, True, '0 0 6px 0') + badge(d)
-    out += txt(f'<a href="{u}" style="color:{INK};text-decoration:none">{e(title)}</a>', 18, INK, True, '0 0 6px 0')
+    out += txt(f'<a href="{tag(u, 'title')}" style="color:{INK};text-decoration:none">{e(title)}</a>', 18, INK, True, '0 0 6px 0')
     out += txt(e(take), pad='0 0 12px 0')
     if image:
         out += f'<mj-image src="{d["cardImageUrl"]}" alt="" padding="0 0 12px 0" border-radius="8px"></mj-image>'
-    out += button(u, 'Read the full card' if image else 'See the card →') + shares(u)
+    out += button(tag(u, 'button'), 'Read the full card' if image else 'See the card →') + shares(u)
     return sec(out, PANEL, '8px 16px')
 
 CD = json.load(open(f'{R}/company-directory.json'))
@@ -63,11 +68,11 @@ def feedcard(slug, take=''):
     meta = (f'<span style="background:#ece3fb;color:#5b3aa8;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:bold">{e(d["category"])}</span>{bd}'
             f'<span style="float:right;color:#555;font-size:13px">{d["announcedDate"]}</span>')
     html_ = (f'<div style="background:#ffffff;border-radius:10px;padding:18px;font-family:Helvetica,Arial,sans-serif;color:#111">{eu}'
-             f'<div style="font-size:19px;font-weight:bold;line-height:1.3;margin-bottom:12px"><a href="{u}" style="color:#111;text-decoration:none">{e(d["title"])}</a></div>'
+             f'<div style="font-size:19px;font-weight:bold;line-height:1.3;margin-bottom:12px"><a href="{tag(u, 'card-title')}" style="color:#111;text-decoration:none">{e(d["title"])}</a></div>'
              f'<div>{chips}</div><div style="font-size:14px;line-height:1.6;color:#333;margin:8px 0 14px">{e(d["summary"])}</div>'
              f'<div style="overflow:hidden;margin-bottom:6px">{meta}</div>'
              f'<div style="font-size:12px;color:#666;margin-bottom:6px">{e(d["region"])} · <b>{e(d["dealStage"]).upper()}</b></div>'
-             f'<div style="margin-top:12px"><a href="{u}" style="display:inline-block;background:#6a35d0;color:#fff;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:14px;text-decoration:none">View card ↗</a>'
+             f'<div style="margin-top:12px"><a href="{tag(u, 'card-viewcard')}" style="display:inline-block;background:#6a35d0;color:#fff;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:14px;text-decoration:none">View card ↗</a>'
              f' &nbsp;<a href="{d["sourceUrl"]}" style="color:#2750d8;font-size:14px">↗ {e(d["sourceName"])}</a></div>')
     def sect(title, lines):
         return (f'<div style="border-top:1px solid #e3e7ef;margin-top:14px;padding-top:10px"><div style="font-size:15px;font-weight:bold;margin-bottom:6px">{title}</div>'
@@ -107,11 +112,12 @@ for i, blk in enumerate(deal_blocks):
 if S.get('also'):
     links = ' · '.join(f'<a href="{D[s]["shareUrl"]}" style="color:{LT}">{e(D[s]["title"].split(" — ")[0])}</a>' for s in S['also'])
     body += [sec(txt(f'Also new: {links}'), NAVY)]
-eu = [d for s, d in D.items() if d.get('euTech') and s in [S['featured']['slug'], *[x['slug'] for x in S['deals']], *S.get('also', [])]]
-if eu:
-    rows = ''.join(txt(f'<a href="{d["shareUrl"]}" style="color:{LT}">{e(d["title"].split(" — ")[0])}</a>') for d in eu)
-    body += [sec(f'<mj-image src="{BADGE}" href="https://www.gctechallies.com/build-eustack" alt="Build EUStack" width="170px" align="left" padding="0 0 8px 0"></mj-image>'
-                 + txt('Build EUStack · EU tech deals', 16, INK, True) + txt('Every company in these deals is headquartered in the EU.') + rows, '#02061a', '20px 16px')]
+body += [sec(f'<mj-image src="{BADGE}" href="{tag(EUS, "block-badge")}" alt="Build EUStack" width="170px" align="left" padding="0 0 8px 0"></mj-image>'
+             + txt('Build EUStack', 18, INK, True)
+             + txt('Deals marked with the badge are built entirely by EU-headquartered companies. Build EUStack is also a network: a collaborative community that unites European tech companies, startups and professionals to drive innovation, advocate for smart regulation and strengthen Europe\'s global tech competitiveness.')
+             + txt('<b style="color:#eaf4ff">The principles:</b> Europe\'s digital autonomy, sustainability and inclusive growth, with transparency as the way of working.')
+             + txt('<b style="color:#eaf4ff">The Founding Circle:</b> the first members join an invite-only Slack community with sector channels, events and partnership opportunities. It is free for early adopters, and you apply with a short form.', pad='0 0 14px 0')
+             + button(tag(EUS, 'manifesto'), 'Read the manifesto') + '<mj-spacer height="10px"></mj-spacer>' + button(tag(EUS, 'join'), 'Join the Founding Circle'), '#02061a', '22px 16px')]
 body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt('Reply to this email and tell me.'), NAVY, '4px 16px'),
          sec(txt(f'All {total} deals live in one place. Filter by region, industry, stage or date.', 15, INK) + button(FEED, f'Explore all {total} deals'), NAVY, '18px 16px'),
          sec(f'<mj-image src="{LOGO}" href="https://www.gctechallies.com" alt="GcTechAllies" width="220px" padding="0 0 8px 0"></mj-image>'
@@ -120,4 +126,4 @@ body += [label('ONE QUESTION FOR YOU'), sec(txt(e(S['question']), 16, INK) + txt
 doc = (f'<mjml><mj-head><mj-preview>{e(S["preheader"])}</mj-preview><mj-attributes><mj-all font-family="Helvetica, Arial, sans-serif"></mj-all></mj-attributes></mj-head>'
        f'<mj-body background-color="{NAVY}" width="600px">{"".join(body)}</mj-body></mjml>')
 open(sys.argv[2], 'w').write(doc)
-print('deals', 1 + len(S['deals']) + len(S.get('also', [])), 'eu', len(eu), 'bytes', len(doc))
+print('deals', 1 + len(S['deals']) + len(S.get('also', [])), 'bytes', len(doc))

@@ -4,7 +4,9 @@ usage: check_email_links.py email.mjml"""
 import re, sys, json, urllib.parse as up
 m = open(sys.argv[1]).read()
 data = {x['slug']: x for x in json.load(open('partnerships-data.json'))}
-urls = re.findall(r'(?:href|src)="([^"]+)"', m)
+urls = [u.replace('&amp;', '&') for u in re.findall(r'(?:href|src)="([^"]+)"', m)]
+utm_ok = lambda u: u.split('?')[0]
+urls = [utm_ok(u) if u.startswith('https://www.gctechallies.com') else u for u in urls]
 bad = 0
 deal = sorted({u for u in urls if u.startswith('https://www.gctechallies.com/deal/')})
 for u in deal:
