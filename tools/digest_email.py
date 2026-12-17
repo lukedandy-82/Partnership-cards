@@ -75,7 +75,7 @@ def feedcard(slug, take=''):
         if len(q) >= 3:
             own = D.get(q[3]) if len(q) > 3 and q[3] else None
             sim.append(f'<a href="{own["shareUrl"] if own else q[2]}" style="color:#2750d8"><b>{e(q[0])}</b></a>: {e(q[1])}')
-    html_ += sect('Revenue Implications', sp('revenueImplications')) + sect('Who Is Impacted', sp('whoIsImpacted')) \
+    html_ += sect('Revenue Implications', sp('revenueImplications')) \
         + sect('Who Can Replicate This Model', sp('whoCanReplicate')) + sect('Similar Deals', sim)
     q = up.quote(u, safe='')
     btn = lambda bg, href, t: f'<a href="{href}" style="display:inline-block;background:{bg};color:#fff;border-radius:7px;padding:8px 14px;font-weight:bold;font-size:13px;text-decoration:none;margin:0 6px 6px 0">{t}</a>'
