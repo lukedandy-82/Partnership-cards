@@ -107,9 +107,9 @@
     "whoIsImpacted": "OpenAI and Microsoft, AI platform rivals that also want news content for their products.\nOther AI search providers, which now compete with Google for licensed news content.",
     "whoCanReplicate": "DMG Media could license its archive to a search company.\nReach plc could do the same with its regional news titles.",
     "dealStage": "Signed",
-    "similarDeals": "Adobe × Disney | Custom AI models across a media group's studios, parks and ESPN (Nov 2026) | https://www.gctechallies.com/deal/adobe-the-walt-disney-company-2026-11-09 | adobe-the-walt-disney-company-2026-11-09 | Same segment · media and AI\nThe New York Times × Amazon | Times content licensed to train Amazon's AI platforms (May 2025) | https://techcrunch.com/2025/05/29/the-new-york-times-and-amazon-ink-ai-licensing-deal |  | Same approach · publisher AI licence",
+    "similarDeals": "Meta × News Corp | News Corp's US and UK journalism licensed for Meta's AI products (Mar 2026) | https://www.thewrap.com/media-platforms/journalism/news-corp-meta-ai-content-deal/ |  | Same segment · news and content licensing\nThe New York Times × Amazon | Times content licensed to train Amazon's AI platforms (May 2025) | https://techcrunch.com/2025/05/29/the-new-york-times-and-amazon-ink-ai-licensing-deal |  | Same approach · publisher AI licence",
     "industry": "Media",
-    "segment": "media and AI",
+    "segment": "news and content licensing",
     "dealModel": "Licensing / model deployment",
     "slug": "the-new-york-times-google-2026-12-15",
     "shareUrl": "https://www.gctechallies.com/deal/the-new-york-times-google-2026-12-15"
@@ -843,9 +843,9 @@
     "whoIsImpacted": "Midjourney and Stability AI, whose public-data models are weaker for IP owners that want safe, custom output.\nRunway and Luma AI, which sell video generation to studios without owned character training.\nVFX houses such as Wētā FX and DNEG, whose concept and look-development work overlaps with the first use cases.",
     "whoCanReplicate": "Warner Bros. Discovery, which has used AWS and Google Cloud for other AI work, could sign a custom-model alliance for its franchises.\nParamount could do the same with a creative-software vendor.\nLVMH, which has used Google for personalised customer experiences, could train custom image models on its brand assets.",
     "dealStage": "Signed",
-    "similarDeals": "Disney × OpenAI | $1B equity investment and licensed characters for Sora video generation (Dec 2025) | https://www.thewrap.com/disney-sora-openai-licensing-deal |  | Same segment · media and AI",
+    "similarDeals": "Disney × OpenAI | $1B equity investment and licensed characters for Sora video generation (Dec 2025) | https://www.thewrap.com/disney-sora-openai-licensing-deal |  | Same segment · creative AI",
     "industry": "Media",
-    "segment": "media and AI",
+    "segment": "creative AI",
     "dealModel": "Licensing / model deployment",
     "slug": "adobe-the-walt-disney-company-2026-11-09",
     "shareUrl": "https://www.gctechallies.com/deal/adobe-the-walt-disney-company-2026-11-09"
