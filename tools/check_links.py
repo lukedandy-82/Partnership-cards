@@ -44,7 +44,7 @@ for i in sel:
         elif not sl:
             if not u.startswith('https://'): err.append(f'{s}: similar deal "{p[0]}" has no usable url')
             else: url(u, f'{s}: similar {p[0]}')
-unver = []
+unver, empties = [], []
 if a.live:
     def base(x):   # last two labels of the host, three for names such as co.uk
         h = (urllib.parse.urlparse(x).hostname or '').split('.')
@@ -74,7 +74,7 @@ if a.live:
             if st == 'bad': err.append(f'DEAD {code}: {u}  <- {urls[u][0]}')
             elif st == 'unverified': unver.append((u, urls[u][0], code))
             elif st == 'moved': moved.append((u, urls[u][0], code))
-            elif st == 'empty': err.append(f'EMPTY PAGE ({code} bytes): {u}  <- {urls[u][0]}  (opens blank for visitors; use the real landing path)')
+            elif st == 'empty': empties.append((u, urls[u][0], code))
 print(f'{len(sel)} deals, {len(urls)} unique links checked structurally' + (f', {len(unver)} not verifiable automatically' if a.live else ''))
 def old(m): return date_of.get(m.split(':')[0], '9999') < a.since
 hard = [e for e in err if not old(e)]; back = [e for e in err if old(e)]
@@ -82,5 +82,6 @@ print(f'{len(back)} backlog issues on deals before {a.since} (WARN, not blocking
 for e in hard: print('ERROR', e)
 if '--backlog' in sys.argv: [print('WARN', e) for e in back]
 for u, w, c in (moved if a.live else []): print('MOVED to another domain (check it is the same company)', u, '->', c, '<-', w)
+for u, w, c in empties: print('WARN EMPTY-LOOKING PAGE (first 4 KB almost empty; open it in a browser, some are only JS shells)', u, '<-', w)
 for u, w, c in unver[:200]: print('UNVERIFIED', c, u, '<-', w)
 print('RESULT:', 'FAIL' if hard else 'PASS', f'({len(hard)} errors in window)'); sys.exit(1 if hard else 0)
