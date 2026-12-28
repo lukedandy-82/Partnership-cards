@@ -5,7 +5,7 @@ Only links that are NEW since the last publish are tested: every link of a new d
 links of an edited deal. So old broken links never block a publish.
   * dead link on a new deal    -> the deal stays off the feed until the link is fixed in the CMS
   * dead link on an edited deal -> the feed keeps the last published version of that deal
-Dead = 404/410 confirmed twice with a full GET, or a domain that does not exist. Bot blocks, time-outs and
+Dead = 404/410 confirmed twice while a full page load also fails, or a domain that does not exist. Bot blocks, time-outs and
 'not found' on a site's home page (usually a bot block, e.g. nxp.com) are never treated as dead."""
 import concurrent.futures as cf
 import re
@@ -16,7 +16,7 @@ import urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "en-GB,en;q=0.9"}
-CARD = "https://www.gctechallies.com/deal/"
+GONE = (404, 410, "domain does not exist")
 
 
 def is_home(u):
@@ -24,24 +24,31 @@ def is_home(u):
     return p.path in ("", "/") and not p.query
 
 
+def fetch(u, method):
+    """-> HTTP status, or an error text"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA, method=method), timeout=20) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception as e:
+        return "domain does not exist" if re.search(r"Name or service not known|No address associated", str(e)) else str(e)[:60] or "error"
+
+
 def probe(u, tries=2, wait=3):
     """-> ('ok' | 'dead' | 'unverified', detail)"""
-    res = ("unverified", "")
     for n in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
-                return "ok", r.status
-        except urllib.error.HTTPError as e:
-            if e.code not in (404, 410) or is_home(u):
-                return "unverified", e.code
-            res = ("dead", e.code)
-        except Exception as e:
-            if not re.search(r"Name or service not known|No address associated", str(e)):
-                return "unverified", str(e)[:60]
-            res = ("dead", "domain does not exist")
+        got = fetch(u, "GET")
+        if isinstance(got, int) and got < 400:
+            return "ok", got
+        if got not in GONE and isinstance(got, int):     # e.g. 403 to a full load, but the server may still answer 'gone' to HEAD (globenewswire.com)
+            head = fetch(u, "HEAD")
+            got = head if head in GONE else got
+        if got not in GONE or is_home(u) and isinstance(got, int):
+            return "unverified", got
         if n + 1 < tries:
             time.sleep(wait)
-    return res
+    return "dead", got
 
 
 def links(deal, directory):

@@ -51,6 +51,7 @@ if a.live:
         return '.'.join(h[-3:] if len(h) > 2 and h[-2] in ('co', 'com', 'org', 'gov', 'ac') else h[-2:])
     moved = []
     def chk(u):
+        gone = None
         for m in ('HEAD', 'GET'):
             try:
                 r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15)
@@ -62,9 +63,11 @@ if a.live:
                     except Exception: pass
                 return u, 'ok', r.status
             except urllib.error.HTTPError as e:
-                if e.code in (403, 404, 405, 410, 429) and m == 'HEAD': continue   # some sites answer HEAD wrongly
+                if m == 'HEAD' and e.code in (403, 404, 405, 410, 429):   # some sites answer HEAD wrongly, so confirm with a full load
+                    gone = e.code if e.code in (404, 410) else None; continue
+                code = e.code if e.code in (404, 410) else gone or e.code
                 home = urllib.parse.urlparse(u).path in ('', '/') and '?' not in u   # 'not found' on a home page is a bot block (e.g. nxp.com), open it in a browser
-                return u, ('bad' if e.code in (404, 410) and not home else 'unverified'), e.code   # only 'not found' proves a dead page; bot blocks and server hiccups do not
+                return u, ('bad' if code in (404, 410) and not home else 'unverified'), code   # only 'not found' proves a dead page; bot blocks and server hiccups do not
             except Exception as e:
                 # on GitHub there is no sandbox proxy, so a name that does not resolve is a dead link
                 dead = os.environ.get('GITHUB_ACTIONS') and re.search(r'Name or service not known|No address associated', str(e))
