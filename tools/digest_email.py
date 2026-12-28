@@ -17,6 +17,7 @@ CAMPAIGN = S.get('campaign', 'digest')
 def tag(u, slot):
     """Add UTM tags so Microsoft Clarity / Wix Analytics can tell which email link brought a visitor."""
     return f'{u}?utm_source=newsletter&utm_medium=email&utm_campaign={CAMPAIGN}&utm_content={slot}'
+PARTNER = 'https://www.gctechallies.com/find-a-partner'
 EUS = 'https://www.gctechallies.com/build-eustack'
 
 def txt(t, size=14, color=SUB, bold=False, pad='0 0 10px 0', extra=''):
@@ -77,7 +78,7 @@ def feedcard(slug, take=''):
              f'<div>{chips}</div><div style="font-size:14px;line-height:1.6;color:#333;margin:8px 0 14px">{e(d["summary"])}</div>'
              f'<div style="overflow:hidden;margin-bottom:6px">{meta}</div>'
              f'<div style="font-size:12px;color:#666;margin-bottom:6px">{e(d["region"])} · <b>{e(d["dealStage"]).upper()}</b></div>'
-             f'<div style="margin-top:12px"><a href="{tag(u, 'card-viewcard')}" style="display:inline-block;background:#6a35d0;color:#fff;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:14px;text-decoration:none">View card ↗</a>'
+             f'<div style="margin-top:12px"><a href="{tag(u, 'card-viewcard')}" style="display:inline-block;background:#6a35d0;color:#fff;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:14px;text-decoration:none">View full deal ↗</a>'
              f' &nbsp;<a href="{d["sourceUrl"]}" style="color:#2750d8;font-size:14px">↗ {e(d["sourceName"])}</a></div>')
     def sect(title, lines):
         return (f'<div style="border-top:1px solid #e3e7ef;margin-top:14px;padding-top:10px"><div style="font-size:15px;font-weight:bold;margin-bottom:6px">{title}</div>'
@@ -134,7 +135,7 @@ def vote(slot, label_):
 fwd = ('mailto:?subject=' + up.quote('Partnership Digest from GcTechAllies') + '&body=' + up.quote('Worth a look, the latest tech partnerships in one place: ' + tag(FEED, 'forward')))
 body += [label('WHAT NEXT'),
          cta('Forward this digest', 'Know someone who works on partnerships? Pass it on.', fwd, 'Forward to a colleague'),
-         cta('Request an introduction', 'Want to meet one of the companies behind these deals? Tell us which and why.', mailto('Introduction request'), 'Request an introduction'),
+         cta('Find me a partner', 'Tell us who you would like to partner with. We introduce you only if both sides say yes.', tag(PARTNER, 'find-partner'), 'Find me a partner'),
          cta('Suggest a deal', 'Spotted a partnership we missed? Send it over and we will look at it for the next edition.', mailto('Deal suggestion'), 'Suggest a deal'),
          cta('Talk partnership strategy', 'A free intro meeting to see where an alliance could open your next market.', tag('https://www.gctechallies.com/booking-calendar/free-advisory-intro-meeting', 'book-call'), 'Talk partnership strategy'),
          sec(txt('Pick the theme for the next edition', 15, INK, True, '0 0 6px 0') + txt(vote('vote-energy', 'More energy deals') + vote('vote-ai', 'More AI deals') + vote('vote-fintech', 'More fintech deals'), 13, SUB, pad='0'), NAVY, '8px 16px')]
