@@ -35,3 +35,11 @@ jobs:
           git add partnerships-data.json share/ MISSING_CARDS.md
           git commit -m "Auto-sync partnerships-data.json from Wix CMS"
           git push
+
+      # Everything else is already published. This turns the run red so a held-back deal is noticed.
+      - name: Report held-back deals
+        if: steps.sync.outputs.held != '0'
+        run: |
+          echo "::error::${{ steps.sync.outputs.held }} deal(s) held back because of a dead link. See MISSING_CARDS.md."
+          sed -n '/^## Held back/,/^## No card/p' MISSING_CARDS.md | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1

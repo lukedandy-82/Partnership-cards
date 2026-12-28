@@ -19,3 +19,7 @@ End each entry's description with the month the deal was announced, e.g. "Card a
 Our own cards use the feed's announcement date. External deals use the date on the linked source; if no date can be verified, pick another source or another deal.
 
 N26 x Mastercard (17 Dec 2026, Gianluca): Similar Deals must never be empty; use recent deals only (Eurobank x Mastercard Jul 2026, Enfuce x Mastercard Apr 2026).
+
+## Segment split (set 28 December 2026)
+
+"media and AI" no longer exists. Use "news and content licensing" (publisher licenses content to an AI company, e.g. New York Times x Google) or "creative AI" (custom or licensed models for studios and brands, e.g. Adobe x Disney).

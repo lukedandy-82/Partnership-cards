@@ -62,8 +62,9 @@ if a.live:
                     except Exception: pass
                 return u, 'ok', r.status
             except urllib.error.HTTPError as e:
-                if e.code in (403, 405, 429) and m == 'HEAD': continue
-                return u, ('bad' if e.code in (404, 410) else 'unverified'), e.code   # only 'not found' proves a dead page; bot blocks and server hiccups do not
+                if e.code in (403, 404, 405, 410, 429) and m == 'HEAD': continue   # some sites answer HEAD wrongly
+                home = urllib.parse.urlparse(u).path in ('', '/') and '?' not in u   # 'not found' on a home page is a bot block (e.g. nxp.com), open it in a browser
+                return u, ('bad' if e.code in (404, 410) and not home else 'unverified'), e.code   # only 'not found' proves a dead page; bot blocks and server hiccups do not
             except Exception as e:
                 # on GitHub there is no sandbox proxy, so a name that does not resolve is a dead link
                 dead = os.environ.get('GITHUB_ACTIONS') and re.search(r'Name or service not known|No address associated', str(e))
