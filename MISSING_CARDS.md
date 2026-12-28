@@ -2,6 +2,10 @@
 
 160 deals. 22 without a card image link (View card hidden), 0 without the three insight sections.
 
+## Held back: dead link (fix it in the CMS, the next sync publishes it)
+
+- none
+
 ## No card image link
 
 - 2026-07-23 | METLEN Energy & Resources, M Technologies, HOUTRIS
