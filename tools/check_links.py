@@ -55,6 +55,11 @@ if a.live:
             try:
                 r = urllib.request.urlopen(urllib.request.Request(u, method=m, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15)
                 if base(r.geturl()) != base(u): return u, 'moved', r.geturl()
+                if any('chip' in w for w in urls[u]):   # a company site that answers 200 but serves an empty page looks broken to a visitor (e.g. honhai.com needs /en-us/)
+                    try:
+                        body = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=15).read(4096)
+                        if len(body.strip()) < 200: return u, 'empty', len(body)
+                    except Exception: pass
                 return u, 'ok', r.status
             except urllib.error.HTTPError as e:
                 if e.code in (403, 405, 429) and m == 'HEAD': continue
@@ -69,6 +74,7 @@ if a.live:
             if st == 'bad': err.append(f'DEAD {code}: {u}  <- {urls[u][0]}')
             elif st == 'unverified': unver.append((u, urls[u][0], code))
             elif st == 'moved': moved.append((u, urls[u][0], code))
+            elif st == 'empty': err.append(f'EMPTY PAGE ({code} bytes): {u}  <- {urls[u][0]}  (opens blank for visitors; use the real landing path)')
 print(f'{len(sel)} deals, {len(urls)} unique links checked structurally' + (f', {len(unver)} not verifiable automatically' if a.live else ''))
 def old(m): return date_of.get(m.split(':')[0], '9999') < a.since
 hard = [e for e in err if not old(e)]; back = [e for e in err if old(e)]
