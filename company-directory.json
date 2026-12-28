@@ -262,7 +262,7 @@
   "iso": "us",
   "country": "United States"
  },
- "BPCE Solutions immobili\u00e8res": {
+ "BPCE Solutions immobilières": {
   "iso": "fr",
   "country": "France"
  },
@@ -387,7 +387,7 @@
   "iso": "us",
   "country": "United States"
  },
- "Dassault Syst\u00e8mes": {
+ "Dassault Systèmes": {
   "site": "3ds.com",
   "iso": "fr",
   "country": "France"
@@ -456,6 +456,11 @@
   "iso": "eu",
   "country": "European Union"
  },
+ "Edison": {
+  "site": "edison.it",
+  "iso": "it",
+  "country": "Italy"
+ },
  "EIB": {
   "site": "www.eib.org",
   "iso": "lu",
@@ -481,7 +486,7 @@
   "iso": "se",
   "country": "Sweden"
  },
- "Est\u00e9e Lauder Companies": {
+ "Estée Lauder Companies": {
   "site": "elcompanies.com",
   "iso": "us",
   "country": "United States"
@@ -630,6 +635,16 @@
   "iso": "fr",
   "country": "France"
  },
+ "High Tech NL": {
+  "site": "hightechnl.nl",
+  "iso": "nl",
+  "country": "Netherlands"
+ },
+ "Hon Hai": {
+  "site": "honhai.com",
+  "iso": "tw",
+  "country": "Taiwan"
+ },
  "HOUTRIS": {
   "iso": "cy",
   "country": "Cyprus"
@@ -691,6 +706,11 @@
   "iso": "us",
   "country": "United States"
  },
+ "Invest Qatar": {
+  "site": "invest.qa",
+  "iso": "qa",
+  "country": "Qatar"
+ },
  "Investors": {},
  "iSelection": {
   "iso": "fr",
@@ -700,6 +720,11 @@
   "site": "www.jdsports.co.uk",
   "iso": "gb",
   "country": "United Kingdom"
+ },
+ "Jong Shyn Shipbuilding": {
+  "site": "jongshyn.com",
+  "iso": "tw",
+  "country": "Taiwan"
  },
  "Joybuy": {
   "site": "joybuy.com"
@@ -713,6 +738,11 @@
   "site": "khealth.com",
   "iso": "us",
   "country": "United States"
+ },
+ "Kawasaki Heavy Industries": {
+  "site": "global.kawasaki.com",
+  "iso": "jp",
+  "country": "Japan"
  },
  "Klarna": {
   "site": "klarna.com",
@@ -847,6 +877,11 @@
   "site": "www.mozilla.org",
   "iso": "us",
   "country": "United States"
+ },
+ "Multiverse Computing": {
+  "site": "multiversecomputing.com",
+  "iso": "es",
+  "country": "Spain"
  },
  "N26": {
   "site": "n26.com",
@@ -1314,6 +1349,11 @@
   "iso": "nl",
   "country": "Netherlands"
  },
+ "STR8 Industries": {
+  "site": "str8industries.com",
+  "iso": "us",
+  "country": "United States"
+ },
  "SUSS MicroTec": {
   "site": "suss.com",
   "iso": "de",
@@ -1338,7 +1378,7 @@
   "iso": "cn",
   "country": "China"
  },
- "Telef\u00f3nica": {
+ "Telefónica": {
   "site": "telefonica.com",
   "iso": "es",
   "country": "Spain"
@@ -1365,6 +1405,11 @@
  },
  "The Clearing House": {
   "site": "theclearinghouse.org",
+  "iso": "us",
+  "country": "United States"
+ },
+ "The New York Times": {
+  "site": "nytimes.com",
   "iso": "us",
   "country": "United States"
  },
@@ -1507,6 +1552,16 @@
   "site": "wix.com",
   "iso": "il",
   "country": "Israel"
+ },
+ "Xoople": {
+  "site": "xoople.com",
+  "iso": "es",
+  "country": "Spain"
+ },
+ "Zelestra": {
+  "site": "zelestra.energy",
+  "iso": "es",
+  "country": "Spain"
  },
  "Zscaler": {
   "site": "zscaler.com",
